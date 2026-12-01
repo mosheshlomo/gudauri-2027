@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>גודאורי 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheerful holiday poster for one person's week on the snow; warm, clear, a little playful.
+   IDEA: the resort's own trail map and lift pass: piste colours, lift lines, a stamped day-by-day pass.
+   PICTURE: an illustrated Caucasus scene with the New Gudauri blocks and a gondola climbing past the peaks.
+   COLOUR and TYPE: alpine blue dominant, snow white support, piste red accent; Secular One titles, Rubik text.
+   LAYOUT: sticky pass-tab nav, one page per tab, picture first on home, working diary at the top of its page. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7fb,#0a1424);--card:light-dark(#fff,#11213a);--ink:light-dark(#0f2238,#e9f1fa);--mute:light-dark(#4b6580,#a6bbd2);
+--line:light-dark(#d3e0ee,#24395a);--blue:light-dark(#1462c0,#62a8f2);--red:light-dark(#d9392a,#ff6b57);--green:light-dark(#21875a,#4cc98e);
+--chip:light-dark(#e7f0fa,#182c48);--sky-a:light-dark(#1b67bd,#0a1931);--sky-b:light-dark(#cfe6fb,#284673);--sun:light-dark(#ffe7a3,#eef2ff);
+--far:light-dark(#a7c6e4,#2b4a76);--rock-l:light-dark(#7093b6,#3a5781);--rock-d:light-dark(#46678c,#223b5f);--snow:light-dark(#fff,#dbe6f3);
+--snow-d:light-dark(#d4e5f6,#9fb4cd);--win:light-dark(#ffcf5c,#ffc847);--house:light-dark(#2c4b6f,#192e4c);--trail:light-dark(#9cc4ea,#7d9cc4);
+--hero-ink:#fff;--cable:light-dark(#1a2b40,#c3d2e4);--warn:light-dark(#fff3d6,#3a2f12);--warn-ink:light-dark(#6b4a00,#ffd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,46px)}h3{font-size:21px;line-height:1.25}
+p{margin:.4em 0 0}a{color:var(--blue)}
+.n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:68ch;margin-top:10px}
+.scroll{overflow-x:auto}
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:0 max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:8px;font-family:"Secular One",sans-serif;font-size:20px;color:var(--ink);text-decoration:none;flex:none;padding:12px 0}
+.brand svg{width:28px;height:28px;color:var(--blue)}
+.whobox{display:flex;align-items:center;gap:8px;flex:none}
+.av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;background:var(--mute);line-height:1}
+#whoSel{font:inherit;font-size:16px;font-weight:500;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 10px;background:var(--card);color:var(--ink);cursor:pointer}
+.chooser{position:fixed;inset:0;z-index:50;background:rgba(8,20,40,.55);display:grid;place-items:center;padding:16px}.chooser[hidden]{display:none}
+.ccard{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.people{display:grid;gap:10px;margin-top:16px}
+.people button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 14px;border:1px solid var(--line);border-radius:16px;font-size:19px;font-weight:500;min-height:58px}
+.people button:hover,.people button:focus-visible{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}.people .av{width:40px;height:40px;font-size:18px}
+.board th,.board td{text-align:center;padding:8px 6px;white-space:nowrap}.board th:first-child{text-align:start}.board tr.me{background:var(--chip)}
+.board button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;font-weight:500}.board button:focus-visible{outline:3px solid var(--red)}.board .av{width:28px;height:28px;font-size:13px}
+.board .st{width:15px;height:15px;fill:#f5b301;vertical-align:-2px;margin-inline-start:2px}.board .sm{width:18px;height:18px;color:var(--mute);vertical-align:middle}.board .dot{color:var(--mute)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:500}
+.tabs a svg{width:18px;height:18px}
+.tabs a:hover{background:var(--chip)}.tabs a[aria-current=page]{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* hero */
+.hero{background:var(--sky-a);color:var(--hero-ink)}
+.hero-text{padding:clamp(28px,5vw,60px) max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(40px,7.4vw,84px)}
+.hero .sub{font-size:clamp(18px,2.2vw,22px);margin-top:10px;opacity:.95}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#fff;color:#0f2238;border-radius:24px;padding:8px 16px;font-weight:700;text-decoration:none;min-height:44px}
+.pill b{color:#d9392a}
+.art{display:block;width:100%;height:clamp(250px,40vw,520px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-1px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat .big{font-family:"Secular One",sans-serif;font-size:30px;line-height:1.1;color:var(--blue)}
+.stat small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.tile{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink);min-height:96px;transition:transform .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--blue)}
+.tile .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--chip);display:grid;place-items:center;color:var(--blue)}
+.tile .ic svg{width:28px;height:28px}.tile b{display:block;font-size:18px}.tile span{color:var(--mute);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin-bottom:6px}.card .where{color:var(--mute);font-size:14px;display:flex;gap:6px;align-items:center}
+.card .where svg{width:16px;height:16px;flex:none}
+.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start}.checks svg{flex:none;width:22px;height:22px;color:var(--green);margin-top:2px}
+.note{background:var(--warn);color:var(--warn-ink);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px}
+.tag{display:inline-block;white-space:nowrap;font-size:13px;font-weight:500;padding:2px 10px;border-radius:12px;background:var(--chip);color:var(--ink);margin-inline-end:6px}
+.tag.veg{background:light-dark(#e1f3e8,#173726);color:light-dark(#156038,#86e3b2)}.tag.vegan{background:var(--green);color:light-dark(#fff,#0a1424)}.tag.vq{background:transparent;box-shadow:inset 0 0 0 1px var(--green);color:var(--green)}#fcards.vfirst .card[data-z~="vok"]{order:-1}.tag.kosher{background:light-dark(#e8eefc,#1b2a4a);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}.kd{font-size:15px;color:var(--blue)}
+.vd{font-size:15px;color:light-dark(#156038,#86e3b2)}
+.tag.red{background:var(--red);color:#fff}.tag.blue{background:var(--blue);color:#fff}
+.src{font-size:13px;color:var(--mute)}.fine{font-size:12.5px;color:var(--mute);margin:10px 0 0}
+/* diary */
+.sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.days{display:grid;gap:12px;margin-top:20px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.day.today{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.dayhead{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:14px 18px;min-height:76px}
+.dnum{font-family:"Secular One",sans-serif;font-size:46px;line-height:1;color:var(--blue);text-align:center}
+.dnum small{display:block;font-family:Rubik,sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
+.dmeta b{font-size:18px;display:block}.dmeta .tags{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}.dmeta .snip{color:var(--mute);font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.mini span{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--mute)}.mini svg{width:18px;height:18px}
+.chev{width:22px;height:22px;transition:transform .2s;color:var(--mute)}.day.open .chev{transform:rotate(180deg)}
+.editor{border-top:1px dashed var(--line);padding:16px 18px 18px;display:grid;gap:16px}
+.editor[hidden]{display:none}
+.lbl{font-weight:700;font-size:15px;margin-bottom:6px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.chips button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button svg,.chips button svg{width:20px;height:20px}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.stars{display:flex;gap:2px;align-items:center}
+.stars button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.stars button svg{width:30px;height:30px;fill:none;stroke:var(--mute);stroke-width:1.6}
+.stars button.on svg{fill:#f5b301;stroke:#d99a00}
+.stars button:focus-visible{outline:3px solid var(--red)}
+.rrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.rrow .who{min-width:84px;font-weight:500}
+textarea{font:inherit;font-size:16px;width:100%;min-height:110px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.status{font-size:14px;color:var(--mute);min-height:20px}
+.mode{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 16px;margin-top:16px;font-size:15px;background:var(--chip)}
+.mode.warn{background:var(--warn);color:var(--warn-ink)}
+.mode svg{flex:none;width:20px;height:20px;margin-top:2px}
+.btn{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.dates{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.dates label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.dates input{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);color:var(--ink)}
+/* weather */
+.fc{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.fc div{background:var(--chip);border-radius:14px;padding:12px;text-align:center}
+.fc svg{width:34px;height:34px;color:var(--blue)}
+.alt{display:grid;gap:0;margin-top:14px;position:relative}
+.alt .row{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.alt .row:last-child{border:0}.alt .h{font-size:14px;color:var(--mute);padding:0 0 6px}
+.alt .t{font-family:"Secular One",sans-serif;font-size:24px;text-align:center}
+.alt .t.c{color:var(--blue)}
+.wlog{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.wlog div{background:var(--chip);border-radius:14px;padding:10px 12px;text-align:center;min-width:76px;font-size:14px}
+.wlog svg{width:28px;height:28px;color:var(--blue);display:block;margin:0 auto 4px}
+.links{display:grid;gap:10px;margin-top:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--chip);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink);min-height:48px}
+.links a svg{width:18px;height:18px;color:var(--blue);flex:none}
+/* map */
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:18px;padding:8px}
+#lmap{display:block;width:960px;height:580px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;padding:8px 12px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:28px;height:6px;border-radius:3px;vertical-align:middle;margin-inline-end:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.num{text-align:end;white-space:nowrap}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:16px;margin-top:12px;align-items:start}
+.plist{max-height:540px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px}
+.plist h4{margin:12px 8px 4px;font-size:14px;font-weight:500;color:var(--mute)}
+.plist button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 10px;border-radius:12px;cursor:pointer}
+.plist button svg{width:18px;height:18px;flex:none;color:var(--blue)}.plist button:hover{background:var(--chip)}
+.plist button[aria-pressed=true]{background:var(--blue);color:#fff}.plist button[aria-pressed=true] svg{color:#fff}.plist button:focus-visible{outline:3px solid var(--red)}
+.pmap{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pmap iframe{border:0;width:100%;height:470px;display:block;background:var(--chip)}
+.nomap{display:flex;gap:12px;align-items:center;padding:28px 20px;background:var(--chip);min-height:160px}.nomap svg{width:40px;height:40px;flex:none;color:var(--blue)}.nomap p{margin:0;max-width:52ch}
+.pmap .pl{padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pmap .pl b{flex:1 1 100%;font-size:17px}.pmap .pl .btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:900px){.mapwrap{grid-template-columns:minmax(0,1fr)}.plist{max-height:300px}.pmap iframe{height:340px}}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.route ol{margin:8px 0 0;padding-inline-start:20px}.route li{margin:4px 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hide{display:none!important}
+.ils{color:var(--mute);font-size:.9em;font-weight:400;white-space:nowrap}.stat .ils{display:block;font:400 15px/1.4 Rubik,"Segoe UI",Arial,sans-serif;margin-top:2px}
+.price{font-family:"Secular One",sans-serif;color:var(--green);font-size:18px;float:inline-end}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer ul{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:32px}footer li{break-inside:avoid;margin-bottom:4px}
+@media(max-width:900px){.tiles,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.stats,.sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}.routes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tiles,.grid3,.grid2{grid-template-columns:minmax(0,1fr)}footer ul{columns:1}.brand span{display:none}.top .wrap{gap:8px}
+ .dayhead{grid-template-columns:58px minmax(0,1fr) auto;padding:12px 14px;gap:10px}.dnum{font-size:38px}.mini .wtxt{display:none}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
+ .alt .row{grid-template-columns:minmax(0,1fr) 70px 70px}}
+.skystars{opacity:0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .skystars{opacity:1}}:root[data-theme=dark] .skystars{opacity:1}
+.dayhead:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+@media(max-width:480px){.stat{padding:12px}.stat .big{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.chev{transition:none}}
+@media(max-width:600px){.rrow{gap:6px;flex-wrap:nowrap}.rrow .who{min-width:60px}.rrow .stars button{width:42px;height:44px}.rrow .stars button svg{width:28px;height:28px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l3.4-.4L6 7M20 10.5l-3.4-.4L18 7M4 13.5l3.4.4L6 17M20 13.5l-3.4.4L18 17"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14l1.2 2.4L12 17l-2 1.8.5 2.7"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.4 9.1 4.5 4.5 0 0 0 7 18z"/></symbol>
+ <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.4 5.1 4.5 4.5 0 0 0 7 14z"/><path d="M8 18v.01M12 17v.01M16 18v.01M10 21v.01M14 21v.01" stroke-width="2.6"/></symbol>
+ <symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></symbol>
+ <symbol id="i-fog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M2 12h14M6 16h16M4 20h12"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" stroke-linejoin="round"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 20l6-13 4 7 3-4 7 10z"/><path d="M6.2 11l1.8 1.2 1.8-1.4"/></symbol>
+ <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></symbol>
+ <symbol id="i-food" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 8h3.5"/></symbol>
+ <symbol id="i-ski" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="15" cy="4.5" r="2"/><path d="M3 15l17 6.5M8 9l5-1.5 2 4-3 3.5M13 7.5l-2 4.5 4 2.5"/></symbol>
+ <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="4.5" r="2"/><path d="M4 18.5c4 2.5 12 1 16-2.5M9 9h6l-1.5 4L16 17M10.5 13l-2.5 4M7 7l2 2M17 7l-2 2"/></symbol>
+ <symbol id="i-rest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3l3 18M12 3l3 18"/><path d="M6.3 7.5h5M8.7 16.5h5"/><path d="M18 4v16M18 4a2 2 0 0 1 2 2"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.6"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01" stroke-width="2.4"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+ <symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0zM12 14v7M8 21h8"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="#home"><svg><use href="#i-flake"/></svg><span>גודאורי 2027</span></a>
+ <div class="whobox"><span class="av" id="whoAv" aria-hidden="true">?</span><select id="whoSel" aria-label="מי גולש/ת"></select></div>
+ <nav class="tabs" aria-label="עמודי האתר">
+  <a href="#diary"><svg><use href="#i-cal"/></svg>יומן גלישה</a>
+  <a href="#weather"><svg><use href="#i-sun"/></svg>מזג אוויר</a>
+  <a href="#map"><svg><use href="#i-map"/></svg>מפה וקווים</a>
+  <a href="#hotel"><svg><use href="#i-bed"/></svg>המלון</a>
+  <a href="#food"><svg><use href="#i-food"/></svg>אוכל ולילה</a>
+  <a href="#gear"><svg><use href="#i-gear"/></svg>ציוד והדרכות</a>
+ </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+ <div class="hero">
+  <div class="hero-text">
+   <h1 id="heroTitle">חופשת הסקי<br>בגודאורי</h1>
+   <div class="sub" id="heroDates">3-8 בינואר 2027 · סקי וסנובורד בקווקז, גאורגיה</div>
+   <a class="pill" id="heroPill" href="#diary">ליומן הגלישה</a>
+  </div>
+  <svg class="art" id="art" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="איור: פסגות הקווקז מעל ניו גודאורי, וגונדולה עולה בין הבניינים להר">
+   <defs>
+    <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset=".36" style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient>
+    <radialGradient id="gsun"><stop offset="0" style="stop-color:var(--sun);stop-opacity:.7"/><stop offset="1" style="stop-color:var(--sun);stop-opacity:0"/></radialGradient>
+    <linearGradient id="gsnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--snow)"/><stop offset="1" style="stop-color:var(--snow-d)"/></linearGradient>
+    <g id="cabin"><path d="M0 0v16" style="stroke:var(--cable)" stroke-width="2"/><rect x="-17" y="14" width="34" height="30" rx="8" fill="#d9392a"/><rect x="-17" y="14" width="34" height="9" rx="5" fill="#b02a1e"/><rect x="-12" y="25" width="24" height="11" rx="3" fill="#bfe0ff"/><rect x="-12" y="25" width="10" height="11" rx="3" fill="#e8f4ff"/></g>
+   </defs>
+   <rect width="1200" height="600" fill="url(#gsky)"/>
+   <g class="skystars" fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="330" cy="40" r="1.2"/><circle cx="470" cy="95" r="1.5"/><circle cx="640" cy="50" r="1.1"/><circle cx="790" cy="110" r="1.6"/><circle cx="930" cy="45" r="1.3"/><circle cx="1080" cy="90" r="1.5"/><circle cx="1160" cy="30" r="1.1"/><circle cx="560" cy="150" r="1"/><circle cx="250" cy="150" r="1.2"/></g>
+   <circle cx="150" cy="222" r="100" fill="url(#gsun)"/><circle cx="150" cy="222" r="40" style="fill:var(--sun)"/>
+   <path d="M0 380L70 318L130 338L210 262L280 300L360 236L430 286L500 250L580 292L660 220L740 270L820 238L900 286L980 226L1060 276L1130 244L1200 270V430H0Z" style="fill:var(--far)"/>
+   <path d="M210 262L196 276L210 272L222 282L232 274ZM360 236L344 252L360 248L372 258ZM660 220L642 238L660 233L674 244L684 236ZM980 226L962 244L980 238L994 248Z" style="fill:var(--snow)" opacity=".9"/>
+   <!-- peak C -->
+   <path d="M240 236L40 450H250Z" style="fill:var(--rock-l)"/><path d="M240 236L250 450H430Z" style="fill:var(--rock-d)"/>
+   <path d="M240 236L196 284L214 280L228 296L246 284Z" style="fill:var(--snow)"/><path d="M240 236L246 284L262 292L274 280L282 288Z" style="fill:var(--snow-d)"/>
+   <!-- peak B -->
+   <path d="M880 196L670 450H900Z" style="fill:var(--rock-l)"/><path d="M880 196L900 450H1100Z" style="fill:var(--rock-d)"/>
+   <path d="M880 196L828 258L846 254L860 272L880 258L892 270Z" style="fill:var(--snow)"/><path d="M880 196L892 270L910 262L926 276L934 262Z" style="fill:var(--snow-d)"/>
+   <!-- peak D -->
+   <path d="M1090 258L960 460H1100Z" style="fill:var(--rock-l)"/><path d="M1090 258L1100 460H1240Z" style="fill:var(--rock-d)"/>
+   <path d="M1090 258L1060 296L1076 292L1090 302ZM1090 258L1090 302L1106 296L1118 304Z" style="fill:var(--snow)"/>
+   <!-- main peak A -->
+   <path d="M560 140L330 460H580Z" style="fill:var(--rock-l)"/><path d="M560 140L580 460H800Z" style="fill:var(--rock-d)"/>
+   <path d="M560 140L500 222L520 216L532 238L552 222L566 242Z" style="fill:var(--snow)"/><path d="M560 140L566 242L586 230L604 248L616 232L622 238Z" style="fill:var(--snow-d)"/>
+   <path d="M470 270L452 300L470 296L480 312L494 300Z" style="fill:var(--snow)" opacity=".85"/>
+   <!-- snowfields -->
+   <path d="M0 470C180 420 380 432 560 462S900 424 1200 448V600H0Z" fill="url(#gsnow)"/>
+   <path d="M640 600C720 530 930 500 1200 512V600Z" style="fill:var(--snow-d)" opacity=".55"/>
+   <path d="M0 540C200 505 420 520 620 560L620 600H0Z" style="fill:var(--snow)"/>
+   <path d="M860 470C820 492 900 512 850 534S800 572 760 590" fill="none" style="stroke:var(--trail)" stroke-width="3" stroke-linecap="round"/>
+   <path d="M640 480C610 500 660 520 620 540" fill="none" style="stroke:var(--trail)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+   <g id="village"></g>
+   <!-- gondola -->
+   <g>
+    <path d="M452 300V316" style="stroke:var(--cable)" stroke-width="3"/><rect x="430" y="286" width="44" height="22" rx="4" style="fill:var(--house)"/>
+    <path d="M933 446L926 486M933 446L940 486M920 446H946" style="stroke:var(--cable)" stroke-width="3" fill="none"/>
+    <path d="M696 372L686 470M696 372L706 470M680 372H712M690 410H702M688 440H704" style="stroke:var(--cable)" stroke-width="3" fill="none"/>
+    <path id="cable" d="M1170 512L452 290" style="stroke:var(--cable)" stroke-width="2" fill="none"/>
+    <rect x="1142" y="500" width="60" height="44" rx="5" style="fill:var(--house)"/><rect x="1150" y="510" width="44" height="10" rx="2" style="fill:var(--win)"/>
+    <use href="#cabin"><animateMotion dur="27s" repeatCount="indefinite" path="M1170 512L452 290" begin="0s"/></use>
+    <use href="#cabin"><animateMotion dur="27s" repeatCount="indefinite" path="M1170 512L452 290" begin="-9s"/></use>
+    <use href="#cabin"><animateMotion dur="27s" repeatCount="indefinite" path="M1170 512L452 290" begin="-18s"/></use>
+   </g>
+   <!-- skier -->
+   <g transform="translate(764 584)" style="stroke:var(--cable)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M-16 6L18 -2"/><path d="M0 2L4 -14L-2 -24M4 -14L12 -6M-2 -24L-12 -18M-2 -24L8 -28"/><circle cx="-4" cy="-31" r="5" fill="#d9392a" stroke="none"/></g>
+   <!-- snowboarder -->
+   <g transform="translate(626 548)" style="stroke:var(--cable)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M-18 4C-6 8 8 6 18 0" style="stroke:#1462c0" stroke-width="5"/><path d="M-6 4L-2 -10L6 4M-2 -10L0 -22M0 -22L-12 -26M0 -22L12 -18"/><circle cx="1" cy="-29" r="5" fill="#ffcf5c" stroke="none"/></g>
+   <g fill="#fff" opacity=".75"><circle cx="120" cy="250" r="2.4"/><circle cx="300" cy="190" r="2"/><circle cx="760" cy="180" r="2.2"/><circle cx="1010" cy="150" r="2.4"/><circle cx="1140" cy="210" r="2"/><circle cx="420" cy="140" r="1.8"/></g>
+  </svg>
+ </div>
+ <div class="band" style="padding-top:22px"><div class="wrap">
+  <div class="stats">
+   <div class="stat"><div class="big n">10:00-17:00</div><small>שעות הרכבלים בדצמבר–פברואר</small></div>
+   <div class="stat"><div class="big n">120 ₾</div><small>כרטיס יומי לתיירים, עונת 2026/27</small></div>
+   <div class="stat"><div class="big n">2,993 מ׳</div><small>פסגת קודבי, הנקודה הגבוהה שהרכבלים מגיעים אליה</small></div>
+   <div class="stat"><div class="big">דקה</div><small>הליכה מבלוק 4 לגונדולה הראשית</small></div>
+  </div>
+  <div class="tiles">
+   <a class="tile" href="#diary"><span class="ic"><svg><use href="#i-cal"/></svg></span><span><b>יומן גלישה</b><span>פתק ודירוג לכל יום, לכל אחד בקבוצה</span></span></a>
+   <a class="tile" href="#weather"><span class="ic"><svg><use href="#i-sun"/></svg></span><span><b>מזג אוויר</b><span>מה צפוי בתחילת ינואר, תחזית ומה ללבוש</span></span></a>
+   <a class="tile" href="#map"><span class="ic"><svg><use href="#i-map"/></svg></span><span><b>מפה וקווי רכבל</b><span>המלון והמקומות על המפה, האזורים וקווי הרכבל</span></span></a>
+   <a class="tile" href="#hotel"><span class="ic"><svg><use href="#i-bed"/></svg></span><span><b>המלון</b><span>GVC ניו גודאורי, בלוק 4</span></span></a>
+   <a class="tile" href="#food"><span class="ic"><svg><use href="#i-food"/></svg></span><span><b>אוכל וחיי לילה</b><span>מסעדות בכפר ועל ההר, ברים ואפטר־סקי</span></span></a>
+   <a class="tile" href="#gear"><span class="ic"><svg><use href="#i-gear"/></svg></span><span><b>ציוד והדרכות</b><span>השכרה, מחירים ובתי ספר לסקי וסנובורד</span></span></a>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+   <div class="card"><h3>לפני שיוצאים</h3>
+    <ul class="checks">
+     <li><svg><use href="#i-check"/></svg><span>ביטוח נסיעות עם הרחבה לספורט חורף. ביטוח בריאות הוא חובה לתיירים בגאורגיה, וביטוח רגיל בדרך כלל לא מכסה סקי.</span></li>
+     <li><svg><use href="#i-check"/></svg><span>להזמין מראש שולחן ב-Drunk Cherry, ציוד ושיעורים: 3-7 בינואר עוד בתוך עונת החגים המקומית.</span></li>
+     <li><svg><use href="#i-check"/></svg><span>קרם הגנה SPF 50 מהבית, הוא יקר מאוד בגודאורי.</span></li>
+     <li><svg><use href="#i-check"/></svg><span>סים של Magti (הכי אמין בהרים). אין חנות בגודאורי, אז קונים בטביליסי.</span></li>
+     <li><svg><use href="#i-check"/></svg><span>קצת מזומן בלארי. יש כספומט של Bank of Georgia בתוך הספר בניו גודאורי, וכרטיסי אשראי מתקבלים ברוב המקומות.</span></li>
+    </ul>
+   </div>
+   <div class="card"><h3>הדרך מטביליסי</h3>
+    <p>כ-120 ק״מ, שעתיים עד שעתיים וחצי נסיעה בכביש הצבאי הגאורגי. העברה פרטית (למשל GoTrip) מתחילה בכ-<span class="n">200 ₾</span> לרכב לכיוון. מיניבוס (מרשרוטקה) יוצא מתחנת דידובה בכ-<span class="n">15-20 ₾</span> לאדם, בלוח זמנים חורפי מצומצם.</p>
+    <div class="note">לפני הנסיעה כדאי לבדוק מצב כביש עם המלון. סגירות מלאות נדירות בקטע עד גודאורי, ובדרך כלל מפנים מהר.</div>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<!-- DIARY -->
+<section class="view band" id="v-diary" hidden><div class="wrap">
+ <h2 id="diaryTitle">יומן הגלישה</h2>
+ <p class="lead">לכל יום: מה עשית, דירוג לסקי ולסנובורד, מזג האוויר, איך היה השלג, ופתק חופשי. הכל נשמר אוטומטית. כדי לכתוב ביומן של מישהו אחר, מחליפים משתמש בתפריט שלמעלה.</p>
+ <div id="modeBox" class="mode"><svg><use href="#i-info"/></svg><span>טוען את היומן…</span></div>
+ <p class="fine">המידע באתר, כולל היומנים והפתקים, פתוח לכל מי שיש לו את הקישור. לא לכתוב כאן מידע אישי או רגיש.</p>
+ <div class="sumrow" id="sumrow"></div>
+ <div class="days" id="days"></div>
+ <h3 style="margin-top:30px">לוח הקבוצה</h3>
+ <p class="src" id="boardNote">הדירוג הגבוה של כל אחד בכל יום (סקי או סנובורד). לחיצה על שם פותחת את היומן שלו.</p>
+ <div class="card" style="margin-top:10px;padding:6px 12px"><div class="scroll"><table class="board" id="board"></table></div></div>
+ <details style="margin-top:20px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--blue)">שינוי תאריכי החופשה</summary>
+  <div class="dates"><label>מ-<input type="date" id="dStart"></label><label>עד<input type="date" id="dEnd"></label><button class="btn" id="dSave">שמירה</button><span class="status" id="dMsg"></span></div>
+ </details>
+ <div style="margin-top:14px"><button class="btn ghost" id="copyAll">העתקת כל היומן כטקסט</button> <span class="status" id="copyMsg"></span></div>
+</div></section>
+
+<!-- WEATHER -->
+<section class="view band" id="v-weather" hidden><div class="wrap">
+ <h2>מזג האוויר בגודאורי</h2>
+ <p class="lead">גודאורי כולה מעל קו העצים, בין 1,990 ל-3,000 מטר. ינואר הוא החודש הקר בשנה, והמדרונות פונים דרומה, כך שביום בהיר יש הרבה שמש.</p>
+ <div id="fcBox" class="card" style="margin-top:18px"></div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card"><h3>כמה קר בכל גובה</h3>
+   <p class="src">טמפרטורות ממוצעות בתחילת ינואר. בכפר לפי נתוני אקלים, ולמעלה הערכה (כ-0.6° פחות לכל 100 מטר).</p>
+   <div class="alt">
+    <div class="row h"><span>מקום</span><span style="text-align:center">יום</span><span style="text-align:center">לילה</span></div>
+    <div class="row"><span><b>פסגת קודבי</b><br><span class="src n">2,993 מ׳</span></span><span class="t c n">‎−9°</span><span class="t n">‎−17°</span></div>
+    <div class="row"><span><b>ראש הגונדולה, אזור הנופש</b><br><span class="src n">2,710 מ׳</span></span><span class="t c n">‎−7°</span><span class="t n">‎−15°</span></div>
+    <div class="row"><span><b>ניו גודאורי, המלון</b><br><span class="src n">~2,160 מ׳</span></span><span class="t c n">‎−4°</span><span class="t n">‎−12°</span></div>
+   </div>
+   <p class="src" style="margin-top:10px">רוח מורגשת הרבה יותר קרה בפסגות. בממוצע יש בינואר כשלושה ימי שלג בשבוע, וכ-9 שעות אור ביום.</p>
+  </div>
+  <div class="card"><h3>מה ללבוש</h3>
+   <ul class="checks">
+    <li><svg><use href="#i-check"/></svg><span>שכבה תרמית צמודה (לא כותנה), פליז או פוך דק באמצע, ומעיל ומכנסיים אטומים למעלה.</span></li>
+    <li><svg><use href="#i-check"/></svg><span>צווארון או באף לפנים: בראש קודבי ובמעבר קובי הרוח חזקה.</span></li>
+    <li><svg><use href="#i-check"/></svg><span>שני זוגות משקפות: עדשה כהה לשמש ועדשה בהירה לימי ערפל וראות שטוחה.</span></li>
+    <li><svg><use href="#i-check"/></svg><span>כפפות חמות (כפפות אגרוף חמות יותר), ומחממי ידיים לימים של מינוס 15.</span></li>
+    <li><svg><use href="#i-check"/></svg><span>קרם הגנה SPF 50 ושפתון עם הגנה. בגובה הזה השלג מחזיר את השמש גם כשקר.</span></li>
+    <li><svg><use href="#i-check"/></svg><span>נעליים עם סוליה אחיזה להליכה בכפר: הדרכים ליד הרכבלים קפואות.</span></li>
+   </ul>
+  </div>
+ </div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card"><h3>תחזית חיה ומצב הרכבלים</h3>
+   <div class="links">
+    <a href="https://www.snow-forecast.com/resorts/Gudauri" target="_blank" rel="noopener"><span>תחזית שלג ל-6 ימים, בתחתית, באמצע ובפסגה<br><span class="src">snow-forecast.com</span></span><svg><use href="#i-out"/></svg></a>
+    <a href="https://status.mta.ski/en/gudauri/gudauri" target="_blank" rel="noopener"><span>אילו רכבלים ומסלולים פתוחים עכשיו<br><span class="src">status.mta.ski, הסטטוס הרשמי</span></span><svg><use href="#i-out"/></svg></a>
+    <a href="https://mta.ski" target="_blank" rel="noopener"><span>אתר מפעיל הרכבלים: מצלמות ותנאים<br><span class="src">mta.ski</span></span><svg><use href="#i-out"/></svg></a>
+   </div>
+   <p class="src" style="margin-top:10px">ברוח חזקה או אחרי סופת שלג פתיחת הרכבלים בבוקר יכולה להתעכב, ורכבלים חשופים כמו קודבי, Firni וקובי עלולים לעמוד.</p>
+  </div>
+  <div class="card"><h3 id="wlogT">מזג האוויר ביומן</h3>
+   <p class="src">מתמלא מהיומן: כל יום שבו בחרת מזג אוויר מופיע כאן.</p>
+   <div class="wlog" id="wlog"></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- MAP -->
+<section class="view band" id="v-map" hidden><div class="wrap">
+ <h2>מפת האזורים וקווי הרכבל</h2>
+ <p class="lead">גודאורי היא לא כפר עם כיכר אחת אלא רצועה לאורך הכביש, עם רכבלים שמחברים בין האזורים. רוב הרכבלים אפשר לקחת גם למטה, אז אפשר לעבור בין אזורים גם בלי לגלוש.</p>
+ <h3 style="margin-top:22px">המלון והמקומות על המפה</h3>
+ <div class="mapwrap">
+  <div class="plist" id="plist"></div>
+  <div class="pmap"><iframe id="gframe" title="מפת גוגל של המקום שנבחר" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=GVC%20New%20Gudauri%20Block-4&z=15&hl=iw&output=embed"></iframe>
+   <div class="pl"><b id="pTitle">GVC New Gudauri, בלוק 4</b><a class="btn ghost" id="gLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=GVC%20New%20Gudauri%20Block-4">פתיחה בגוגל מפות</a><a class="btn ghost" id="oLink" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=GVC%20New%20Gudauri%20Block-4">פתיחה ב-OpenStreetMap</a></div>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:18px" id="zones"></div>
+ <div class="mapbox">
+  <div class="legend"><span><i style="background:var(--blue)"></i>גונדולה סגורה</span><span><i style="background:var(--red)"></i>רכבל כיסאות</span><span><i style="background:repeating-linear-gradient(90deg,var(--mute) 0 6px,transparent 6px 10px)"></i>גרירה למתחילים ולפארק</span><span>הגובה לפי מטרים, הרוחב סכמטי. הגרירות שבאזור הנופש מופיעות בטבלה</span></div>
+  <div class="scroll"><svg id="lmap" viewBox="0 0 960 580" role="img" aria-label="מפה סכמטית של קווי הרכבל בגודאורי לפי גובה"></svg></div>
+ </div>
+ <p class="src">הסכמה מבוססת על רשימת הרכבלים הרשמית של gudauri.com לעונת 2026/27. מיקומי התחנות לרוחב משוערים, ו-Google Maps מסמן חלק מהתחנות לא נכון, לכן כדאי לבקש מפת מסלולים מודפסת בקופה.</p>
+ <h3 style="margin-top:26px">מסלולים שימושיים</h3>
+ <div class="routes" id="routes"></div>
+ <h3 style="margin-top:26px">כל הקווים</h3>
+ <div class="card" style="margin-top:12px;padding:8px 16px"><table class="stack" id="ltable"></table></div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card"><h3>כרטיסים 2026/27</h3>
+   <table><tbody>
+    <tr><td>יום אחד, תושבי חוץ</td><td class="num n">120 ₾</td></tr>
+    <tr><td>יומיים</td><td class="num n">215 ₾</td></tr>
+    <tr><td>6 ימים</td><td class="num n">545 ₾</td></tr>
+    <tr><td>סקי לילה (פירוולי, שישי ושבת 20:00-22:00)</td><td class="num n">80 ₾</td></tr>
+    <tr><td>רק הגונדולות לקובי, הלוך ושוב, למי שלא גולש</td><td class="num n">90 ₾</td></tr>
+    <tr><td>פיקדון על כרטיס Multicard</td><td class="num n">5 ₾</td></tr>
+   </tbody></table>
+   <p class="src">המחירים עלו השנה (בעונה שעברה יום עלה 70 ₾). קונים בקופות בתחנות התחתונות, כמה מטרים מבלוק 4, או אונליין ב-tkt.ge. אי אפשר לקנות מראש למחר, אז טוענים את הכרטיס בבוקר. כדאי להגיע לקופה 20-30 דקות אחרי הפתיחה כדי לחסוך תור. את המחיר והתנאים של כרטיס 6 ימים כדאי לוודא בקופה.</p>
+  </div>
+  <div class="card"><h3>מעבר בין אזורים בלי רכבל</h3>
+   <p>אין שאטל ציבורי בין האזורים. מונית בתוך אתר הסקי עולה בערך <span class="n">35 ₾</span> לנסיעה, בלי מונה, אז סוגרים מחיר לפני שנכנסים. הליכה לאורך הכביש הראשי בשלג ובבוץ, ליד משאיות, לא נעימה ולא מומלצת.</p>
+   <p>מקובי לסטפנצמינדה (קזבגי): מונית בכ-<span class="n">80-100 ₾</span>, ומשם ג׳יפ דליקה לכנסיית גרגטי בכ-<span class="n">50-70 ₾</span> לרכב.</p>
+   <div class="note">רכבל Sadzele (עד 3,258 מ׳) עדיין מופיע במפות, אבל לא פועל כבר כמה עונות.</div>
+  </div>
+ </div>
+</div></section>
+
+<!-- HOTEL -->
+<section class="view band" id="v-hotel" hidden><div class="wrap">
+ <h2>GVC New Gudauri, בלוק 4</h2>
+ <p class="lead">דירות מלון במתחם ניו גודאורי (Redco Block 4), הלב של אתר הסקי: הגונדולה הראשית, מסעדות, ברים וחנויות השכרה, הכל במרחק הליכה.</p>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card" style="padding:0;overflow:hidden">
+   <svg viewBox="0 0 600 360" style="display:block;width:100%;height:auto" role="img" aria-label="איור: בלוק 4 בניו גודאורי ליד תחנת הגונדולה">
+    <rect width="600" height="360" style="fill:var(--sky-b)"/>
+    <path d="M0 210L90 120L160 170L260 70L350 160L430 100L520 170L600 130V360H0Z" style="fill:var(--far)"/>
+    <path d="M260 70L236 98L252 94L262 108L276 96ZM430 100L412 120L428 116L440 126Z" style="fill:var(--snow)"/>
+    <path d="M0 300C150 270 420 280 600 296V360H0Z" style="fill:var(--snow)"/>
+    <path d="M470 300L560 120" style="stroke:var(--cable)" stroke-width="2"/>
+    <use href="#cabin" transform="translate(515 210) scale(.9)"/>
+    <rect x="440" y="262" width="80" height="46" rx="6" style="fill:var(--house)"/><rect x="452" y="274" width="56" height="12" rx="3" style="fill:var(--win)"/>
+    <text x="480" y="330" text-anchor="middle" font-size="15" style="fill:var(--ink)" font-family="Rubik, Arial, sans-serif">גונדולה</text>
+    <rect x="110" y="120" width="190" height="196" rx="6" style="fill:var(--house)"/><path d="M100 124L205 84L310 124Z" style="fill:var(--rock-d)"/>
+    <g id="hwin"></g>
+    <rect x="182" y="272" width="46" height="44" rx="4" style="fill:var(--win)"/>
+    <rect x="128" y="96" width="70" height="24" rx="12" fill="#d9392a"/><text x="163" y="113" text-anchor="middle" font-size="14" fill="#fff" font-family="Rubik, Arial, sans-serif" font-weight="700">בלוק 4</text>
+    <path d="M300 330H440" stroke="#d9392a" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <text x="370" y="352" text-anchor="middle" font-size="14" style="fill:var(--ink)" font-family="Rubik, Arial, sans-serif">כ-150 מ׳, דקת הליכה</text>
+   </svg>
+  </div>
+  <div class="card">
+   <h3>פרטים שימושיים</h3>
+   <table><tbody>
+    <tr><td>צ׳ק־אין</td><td>מ-14:00 לפי Booking; ב-Trip.com מופיע 16:00, אז לוודא באישור ההזמנה. צריך לעדכן מראש באיזו שעה מגיעים.</td></tr>
+    <tr><td>צ׳ק־אאוט</td><td>עד 11:00</td></tr>
+    <tr><td>כתובת למונית</td><td>New Gudauri, Block 4 (Redco), Gudauri 4702<br><span class="src">בגאורגית: ახალი გუდაური</span></td></tr>
+    <tr><td>טלפון</td><td><span class="n">+995 551 955 955</span><br><span class="src">כפי שמופיע ב-Trip.com. המספר באישור ההזמנה עדיף.</span></td></tr>
+    <tr><td>פיקדון</td><td>ייתכן פיקדון של <span class="n">300 ₾</span> במזומן בהגעה</td></tr>
+    <tr><td>ארוחת בוקר</td><td>לא כלולה. בדירות יש מטבחון.</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="card"><h3>בבניין ומסביב</h3><p>מסעדות ומכולת בתוך הבניין, ו-Drunk Cherry, המסעדה הפופולרית בגודאורי, נמצאת בבלוק 4 עצמו. נקודת התצפית של ניו גודאורי וחברות המצנחי רחיפה נמצאות פחות מ-100 מטר מהבניין.</p></div>
+  <div class="card"><h3>מתקנים</h3><p>לפי עמודי ההזמנה במתחם יש בריכות וספא עם סאונה (בתשלום נוסף), חדר כושר, אחסון לציוד סקי, השכרת ציוד, שאטל בתשלום וקבלה 24 שעות. המתקנים משתנים בין הדירות, לכן כדאי לשאול בצ׳ק־אין מה פתוח.</p></div>
+  <div class="card"><h3>שינה טובה</h3><p>ניו גודאורי הוא אזור הבילוי של גודאורי, והבס מהברים מגיע לפעמים לדירות. אורח אחד כתב שדלתות הכניסה דקות ושומעים את המסדרון. כדאי לקחת אטמי אוזניים.</p></div>
+ </div>
+</div></section>
+
+<!-- FOOD -->
+<section class="view band" id="v-food" hidden><div class="wrap">
+ <h2>אוכל, ברים וחיי לילה</h2>
+ <p class="lead">רוב הברים והמסעדות מרוכזים בקומות התחתונות של בנייני ניו גודאורי, כלומר ממש ליד המלון. המחירים גבוהים בכ-40-60% מטביליסי, ועל ההר יקר עוד יותר. בערב השולחנות מתמלאים: להגיע לפני 19:00 או להזמין.</p>
+ <div class="filters chips" id="ffilt">
+  <button data-f="all" aria-pressed="true">הכל</button><button data-f="village" aria-pressed="false">בכפר</button><button data-f="mountain" aria-pressed="false">על ההר</button><button data-f="night" aria-pressed="false">ברים ואפטר־סקי</button><button data-f="full" aria-pressed="false">צמחוני או טבעוני לחלוטין</button><button data-f="vegan" aria-pressed="false">עם מנות טבעוניות</button><button data-f="veg" aria-pressed="false">עם מנות צמחוניות</button><button data-f="kosher" aria-pressed="false">כשר</button>
+ </div>
+ <div class="card" id="fullnote" style="margin-top:16px" hidden><h3>אין בגודאורי מסעדה צמחונית או טבעונית לחלוטין</h3><p>HappyCow מונה בגודאורי שלושה מקומות בלבד: Drunk Cherry, Hotel Donate ו-Al Khalij. כולם מגישים גם בשר ויש בהם מנות טבעוניות. לכן כל הסימונים באתר הם "עם מנות טבעוניות" או "עם מנות צמחוניות". למסעדה צמחונית או טבעונית לחלוטין צריך לחפש בטביליסי, למשל Mama Terra Veggie Corner, אם יש זמן ביום ההגעה או העזיבה.</p></div>
+ <div class="grid3" style="margin-top:16px" id="fcards"></div>
+ <p class="src" style="margin-top:10px">הסימון לפי HappyCow, Spinach Guide וביקורות גולשים. כל המסעדות כאן מגישות גם בשר. "מנות טבעוניות: לשאול" מסמן מסעדה גאורגית או הודית שבה יש בדרך כלל מנות טבעוניות, אבל לא מצאתי אישור ספציפי למקום, אז כדאי לשאול לפני שמזמינים.</p>
+ <div class="card" style="margin-top:16px"><h3>מה להזמין במטבח הגאורגי</h3>
+  <div class="grid2" style="margin-top:8px">
+   <div><span class="tag vegan">טבעוני</span><ul class="checks"><li><svg><use href="#i-check"/></svg><span><b>לוביו</b>: תבשיל שעועית אדומה עם אגוזי מלך, כוסברה ותבלינים.</span></li><li><svg><use href="#i-check"/></svg><span><b>פחלי</b>: ממרחי ירקות (תרד, סלק, שעועית ירוקה) עם אגוזי מלך.</span></li><li><svg><use href="#i-check"/></svg><span><b>בדריג׳אני ניגוזית</b>: גלילי חציל מטוגן עם ממרח אגוזים ושום.</span></li><li><svg><use href="#i-check"/></svg><span><b>אג׳אפסנדלי</b>: תבשיל חצילים, פלפלים ועגבניות.</span></li><li><svg><use href="#i-check"/></svg><span><b>חינקלי פטריות</b> ו<b>לוביאני</b> (לחם ממולא שעועית).</span></li></ul></div>
+   <div><span class="tag veg">צמחוני</span><ul class="checks"><li><svg><use href="#i-check"/></svg><span><b>חצ׳אפורי</b> בכל הסוגים: אימרולי, אג׳רולי (עם ביצה) ומגרולי.</span></li><li><svg><use href="#i-check"/></svg><span><b>פטריות בקטצי</b>, קדרת חרס, עם גבינת סולוגוני.</span></li><li><svg><use href="#i-check"/></svg><span><b>חינקלי גבינה או תפוחי אדמה</b>, לפי התפריט.</span></li></ul></div>
+  </div>
+  <p class="src" style="margin-top:10px">בתפריטים רבים יש סימון "סמרחוו" (სამარხვო), כלומר מנות צום. בכנסייה הגאורגית צמים לפני חג המולד מ-28 בנובמבר ועד החג ב-7 בינואר, כך שבתחילת החופשה ייתכן שיהיו יותר מנות כאלה. מנות צום בנויות בלי מוצרים מן החי, אבל לפעמים יש בהן דבש או "מיונז צום", לכן טבעונים שיבדקו עם המלצר.</p>
+ </div>
+ <h3 style="margin-top:30px">אחרי הגלישה</h3>
+ <div class="grid3" style="margin-top:12px" id="xcards"></div>
+ <p class="src" style="margin-top:14px">מחירים לדוגמה: חינקלי <span class="n">2.5 ₾</span> ליחידה, חצ׳אפורי <span class="n">25-35 ₾</span>, פיינט בירה קראפט כ-<span class="n">13 ₾</span>. שירותים על המדרון עולים <span class="n">1-2 ₾</span>.</p>
+</div></section>
+
+<!-- GEAR -->
+<section class="view band" id="v-gear" hidden><div class="wrap">
+ <h2>השכרת ציוד והדרכות</h2>
+ <p class="lead">יש עשרות חנויות השכרה בגודאורי הישנה ובניו גודאורי, ורובן גובות מחירים דומים. מי שגולש גם סקי וגם סנובורד יכול לשאול כבר בהשכרה אם אפשר להחליף ביניהם באמצע השבוע.</p>
+ <div class="grid2" style="margin-top:18px">
+  <div class="card"><h3>מחירי השכרה טיפוסיים ליום</h3>
+   <table><tbody>
+    <tr><td>סקי: מגלשיים, מקלות ונעליים</td><td class="num n">40-50 ₾</td></tr>
+    <tr><td>סנובורד ונעליים</td><td class="num n">~70 ₾</td></tr>
+    <tr><td>קסדה</td><td class="num n">~10 ₾</td></tr>
+    <tr><td>מעיל ומכנסיים</td><td class="num n">~25 ₾</td></tr>
+    <tr><td>ציוד חדש או פרימיום</td><td class="num n">עד 100-120 ₾</td></tr>
+   </tbody></table>
+  </div>
+  <div class="card"><h3>טיפים להשכרה</h3>
+   <ul class="checks">
+    <li><svg><use href="#i-check"/></svg><span>ברוב המקומות לא לוקחים פיקדון כספי אלא משאירים תעודה מזהה. לקחת דרכון.</span></li>
+    <li><svg><use href="#i-check"/></svg><span>להזמין נעליים מראש, המידות נגמרות בעונת שיא.</span></li>
+    <li><svg><use href="#i-check"/></svg><span>חבילה מלאה זולה יותר מפריטים בנפרד.</span></li>
+    <li><svg><use href="#i-check"/></svg><span>לבדוק את הציוד לפני שיוצאים מהחנות. חלק מהציוד המשומש במצב לא טוב.</span></li>
+   </ul>
+  </div>
+ </div>
+ <h3 style="margin-top:28px">חנויות מומלצות</h3>
+ <div class="grid3" style="margin-top:12px" id="rcards"></div>
+ <h3 style="margin-top:28px">בתי ספר ומדריכים</h3>
+ <p class="src">שיעור פרטי עולה בדרך כלל <span class="n">100-150 ₾</span> לשעה. בתחילת ינואר כדאי להזמין מראש.</p>
+ <div class="grid3" style="margin-top:12px" id="scards"></div>
+</div></section>
+</main>
+<div class="chooser" id="chooser" hidden><div class="ccard" role="dialog" aria-modal="true" aria-labelledby="chT"><h2 id="chT">מי גולש/ת?</h2><p class="src" style="font-size:15px">בחרו את השם שלכם, והיומן באתר יהיה שלכם. אפשר להחליף בכל רגע מהתפריט שלמעלה.</p><div class="people" id="people"></div><p class="fine" style="margin-top:14px">המידע באתר, כולל היומנים והפתקים, פתוח לכל מי שיש לו את הקישור. לא לכתוב כאן מידע אישי או רגיש.</p></div></div>
+
+<footer class="band"><div class="wrap">
+ <b>מקורות</b> · המידע נאסף ב-24 בנובמבר 2026. מחירים ושעות עלולים להשתנות, ולכן כדאי לוודא את מה שחשוב במקום. המחירים בשקלים מעוגלים, לפי שער של כ-1.16 ₪ ללארי (Wise, 24.11.2026).<br><span class="fine">המידע באתר, כולל היומנים והפתקים, פתוח לכל מי שיש לו את הקישור. לא לכתוב כאן מידע אישי או רגיש.</span>
+ <ul>
+  <li><a href="https://gudauri.com/about/ski-lifts.html" target="_blank" rel="noopener">gudauri.com, רשימת הרכבלים</a></li>
+  <li><a href="https://status.mta.ski/en/gudauri/gudauri" target="_blank" rel="noopener">MTA, סטטוס רכבלים</a></li>
+  <li><a href="https://wander-lush.org/visit-gudauri-travel-tips/" target="_blank" rel="noopener">Wander-Lush, טיפים לגודאורי</a></li>
+  <li><a href="https://wander-lush.org/things-to-do-in-gudauri-georgia/" target="_blank" rel="noopener">Wander-Lush, מה לעשות בגודאורי</a></li>
+  <li><a href="https://vagabondskischool.ge/gudauri/" target="_blank" rel="noopener">Vagabond, מדריך לגודאורי</a></li>
+  <li><a href="https://samokatus.ru/gudauri" target="_blank" rel="noopener">Samokatus, ברים, השכרה ובתי ספר</a></li>
+  <li><a href="https://www.advantour.com/georgia/gudauri/ski-schools.htm" target="_blank" rel="noopener">Advantour, בתי ספר לסקי</a></li>
+  <li><a href="https://ph.trip.com/hotels/gudauri-hotel-detail-11540944/gvc-new-gudauri-block-4" target="_blank" rel="noopener">Trip.com, GVC New Gudauri Block-4</a></li>
+  <li><a href="https://sovanews.tv/en/2026/11/18/skiing-in-georgia-set-to-become-more-expensive/" target="_blank" rel="noopener">SOVA, מחירי כרטיסים 2026/27</a></li>
+  <li><a href="https://weather-and-climate.com/gudauri-January-averages" target="_blank" rel="noopener">Weather &amp; Climate, ינואר בגודאורי</a></li>
+  <li><a href="https://snow-forecast.com/resorts/Gudauri/history" target="_blank" rel="noopener">Snow-Forecast, היסטוריית שלג</a></li>
+ </ul>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=(id,cls='')=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const HD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const HM=['בינואר','בפברואר','במרץ','באפריל','במאי','ביוני','ביולי','באוגוסט','בספטמבר','באוקטובר','בנובמבר','בדצמבר'];
+const DEF={start:'2027-01-03',end:'2027-01-08'};
+const ACTS=[['ski','סקי','ski'],['board','סנובורד','board'],['both','גם וגם','flake'],['rest','יום מנוחה','rest']];
+const WX=[['sun','שמש'],['cloud','מעונן'],['snow','שלג'],['wind','רוח'],['fog','ערפל']];
+const SNOW=[['powder','אבקה'],['groomed','מהודק ונעים'],['ice','קרח'],['slush','רך וכבד']];
+const HOLI={'01-01':'ראש השנה, עומס צפוי','01-02':'חג מקומי, עומס צפוי','01-07':'חג המולד, עומס צפוי'};
+const PEOPLE=[['alma','עלמה','#d9392a'],['tzohar','צהר','#1462c0'],['gilad','גילעד','#21875a'],['yigal','יגאל','#b86e00'],['micha','מיכה','#0f8080']];
+const P=id=>PEOPLE.find(p=>p[0]===id);
+let trip={...DEF},entries={},who=null,forecast=null,mode='init',db=null,openId=null,needRender=false;
+PEOPLE.forEach(p=>entries[p[0]]={});
+const timers={},busy={},again={},pending=new Set();
+const cur=()=>who?entries[who]:{};
+const avatar=(p,cls='')=>`<span class="av ${cls}" style="background:${p[2]}">${p[1][0]}</span>`;
+const parse=d=>{const[y,m,x]=d.split('-').map(Number);return new Date(y,m-1,x)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const validD=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(parse(s));
+function tripDays(){const out=[];let d=parse(trip.start);const e=parse(trip.end);while(d<=e&&out.length<21){out.push(iso(d));d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)}return out}
+const todayIso=()=>iso(new Date());
+function clean(o){o=o&&typeof o==='object'?o:{};const n=v=>Math.max(0,Math.min(5,Math.round(Number(v)||0)));
+ return{act:ACTS.some(a=>a[0]===o.act)?o.act:'',ski:n(o.ski),board:n(o.board),wx:WX.some(w=>w[0]===o.wx)?o.wx:'',snow:Array.isArray(o.snow)?o.snow.filter(s=>SNOW.some(x=>x[0]===s)):[],note:typeof o.note==='string'?o.note.slice(0,3000):''}}
+const has=d=>d&&(d.act||d.ski||d.board||d.wx||d.snow.length||d.note.trim());
+
+/* ---------- routing ---------- */
+const VIEWS=['home','diary','weather','map','hotel','food','gear'];
+function route(){let h=location.hash.slice(1);if(P(h)){setWho(h);h='home'}const v=VIEWS.includes(h)?h:'home';
+ for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
+ for(const a of document.querySelectorAll('.tabs a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- hero ---------- */
+function fmtRange(){const a=parse(trip.start),b=parse(trip.end);
+ return a.getMonth()===b.getMonth()?`${a.getDate()}-${b.getDate()} ${HM[a.getMonth()]} ${a.getFullYear()}`:`${a.getDate()} ${HM[a.getMonth()]} – ${b.getDate()} ${HM[b.getMonth()]} ${b.getFullYear()}`}
+function renderHero(){
+ $('#heroTitle').innerHTML=who?`החופשה של ${P(who)[1]}<br>בגודאורי`:'חופשת הסקי<br>בגודאורי';
+ $('#heroDates').textContent=fmtRange()+' · סקי וסנובורד בקווקז, גאורגיה';
+ const t=parse(todayIso()),a=parse(trip.start),b=parse(trip.end),D=864e5;const p=$('#heroPill');
+ if(t<a){const n=Math.round((a-t)/D);p.innerHTML=n===1?'מחר טסים! <b>ליומן</b>':`עוד <b class="n">${n}</b> ימים לחופשה`}
+ else if(t<=b){const n=Math.round((t-a)/D)+1;p.innerHTML=`היום ה-<b class="n">${n}</b> של החופשה · לרשום ביומן`}
+ else p.innerHTML='החופשה נגמרה · לסיכום ביומן';}
+(function village(){const g=$('#village');let s='';const B=[[30,440,70,120],[110,420,80,140],[200,452,64,108],[272,432,74,128],[352,470,56,90]];
+ for(const[x,y,w,h]of B){s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" style="fill:var(--house)"/><path d="M${x-4} ${y+2}L${x+w/2} ${y-16}L${x+w+4} ${y+2}Z" style="fill:var(--rock-d)"/><path d="M${x-4} ${y+2}L${x+w/2} ${y-16}L${x+w/2} ${y-8}L${x+4} ${y+2}Z" style="fill:var(--snow)"/>`;
+  for(let r=y+14;r<y+h-14;r+=20)for(let c=x+9;c<x+w-12;c+=16)s+=`<rect x="${c}" y="${r}" width="8" height="10" rx="1" style="fill:var(--win)" opacity="${((r*7+c*3)%5)?'.95':'.35'}"/>`}
+ g.innerHTML=s;
+ let h='';for(let r=140;r<260;r+=26)for(let c=128;c<290;c+=30)h+=`<rect x="${c}" y="${r}" width="14" height="16" rx="2" style="fill:var(--win)" opacity="${((r+c)%4)?'.95':'.4'}"/>`;$('#hwin').innerHTML=h})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){try{$('#art').pauseAnimations()}catch(e){}}
+
+/* ---------- diary ---------- */
+const stars=(id,k,v)=>`<div class="stars" role="group" aria-label="דירוג ${k==='ski'?'סקי':'סנובורד'}">${[1,2,3,4,5].map(i=>`<button data-day="${id}" data-star="${k}" data-v="${i}" class="${i<=v?'on':''}" aria-label="${i} מתוך 5" aria-pressed="${i===v}">${ico('star')}</button>`).join('')}</div>`;
+function dayTitle(id){const d=parse(id);return `יום ${HD[d.getDay()]} · ${d.getDate()} ${HM[d.getMonth()]}`}
+function tagsFor(id){const d=parse(id),t=[],k=id.slice(5);if(HOLI[k])t.push(['red',HOLI[k]]);if(d.getDay()===5||d.getDay()===6)t.push(['blue','סקי לילה <span class="n">20:00-22:00</span>']);return t}
+function miniFor(d){if(!has(d))return '<span>עוד לא מולא</span>';let s='';
+ if(d.ski)s+=`<span>${ico('ski')}<b class="n">${d.ski}/5</b></span>`;if(d.board)s+=`<span>${ico('board')}<b class="n">${d.board}/5</b></span>`;
+ if(d.act==='rest')s+=`<span>${ico('rest')}מנוחה</span>`;if(d.wx){const w=WX.find(x=>x[0]===d.wx);s+=`<span>${ico(d.wx)}<span class="wtxt">${w[1]}</span></span>`}return s}
+function editorFor(id,d){const showSki=d.act!=='board'&&d.act!=='rest',showBoard=d.act!=='ski'&&d.act!=='rest';
+ return `<div><span class="lbl">מה עשית היום?</span><div class="seg">${ACTS.map(a=>`<button data-day="${id}" data-act="${a[0]}" aria-pressed="${d.act===a[0]}">${ico(a[2])}${a[1]}</button>`).join('')}</div></div>
+ ${showSki||showBoard?`<div><span class="lbl">איך הייתה הגלישה?</span>${showSki?`<div class="rrow"><span class="who">סקי</span>${stars(id,'ski',d.ski)}</div>`:''}${showBoard?`<div class="rrow"><span class="who">סנובורד</span>${stars(id,'board',d.board)}</div>`:''}</div>`:''}
+ <div><span class="lbl">מזג האוויר</span><div class="seg chips">${WX.map(w=>`<button data-day="${id}" data-wx="${w[0]}" aria-pressed="${d.wx===w[0]}">${ico(w[0])}${w[1]}</button>`).join('')}</div></div>
+ <div><span class="lbl">השלג היום</span><div class="seg chips">${SNOW.map(w=>`<button data-day="${id}" data-snow="${w[0]}" aria-pressed="${d.snow.includes(w[0])}">${w[1]}</button>`).join('')}</div></div>
+ <div><label class="lbl" for="t-${id}">פתק</label><textarea id="t-${id}" data-day="${id}" placeholder="מסלול אהוב, נפילה מצחיקה, איפה אכלת, עם מי גלשת…">${esc(d.note)}</textarea></div>
+ <div class="status" id="st-${id}"></div>`}
+function renderDiary(){
+ const list=tripDays(),T=todayIso();
+ if(!who){$('#days').innerHTML=`<div class="card"><p style="margin:0 0 12px">כדי לכתוב ביומן צריך לבחור משתמש.</p><button class="btn" data-choose="1">מי גולש/ת?</button></div>`;renderSum(list);renderWlog(list);renderBoard(list);return}
+ const days=cur();
+ if(!openId||!list.includes(openId))openId=list.includes(T)?T:(list.find(id=>!has(days[id]))||null);
+ $('#days').innerHTML=list.map(id=>{const d=clean(days[id]);const o=id===openId;const dt=parse(id);
+  return `<article class="day${o?' open':''}${id===T?' today':''}" id="day-${id}">
+  <button class="dayhead" data-open="${id}" aria-expanded="${o}"><span class="dnum">${dt.getDate()}<small>${HM[dt.getMonth()].slice(1)}</small></span>
+   <span class="dmeta"><b>יום ${HD[dt.getDay()]}</b>${tagsFor(id).length?`<span class="tags">${tagsFor(id).map(t=>`<span class="tag ${t[0]}">${t[1]}</span>`).join('')}</span>`:''}<span class="snip">${d.note.trim()?esc(d.note.trim().split('\n')[0]):''}</span></span>
+   <span class="mini">${miniFor(d)}<svg class="chev"><use href="#i-chev"/></svg></span></button>
+  <div class="editor"${o?'':' hidden'}>${o?editorFor(id,d):''}</div></article>`}).join('');
+ renderSum(list);renderWlog(list);renderBoard(list);needRender=false}
+function renderSum(list){const days=cur();const L=list.map(id=>clean(days[id]));const done=L.filter(has).length;
+ const avg=k=>{const v=L.map(d=>d[k]).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'–'};
+ let best=null,bv=0;list.forEach(id=>{const d=clean(days[id]);const m=Math.max(d.ski,d.board);if(m>bv){bv=m;best=id}});
+ $('#sumrow').innerHTML=`<div class="stat"><div class="big n">${done}/${list.length}</div><small>ימים מתועדים</small></div>
+ <div class="stat"><div class="big n">${avg('ski')}</div><small>ממוצע סקי</small></div>
+ <div class="stat"><div class="big n">${avg('board')}</div><small>ממוצע סנובורד</small></div>
+ <div class="stat"><div class="big">${best?parse(best).getDate()+' '+HM[parse(best).getMonth()]:'–'}</div><small>היום הכי טוב עד עכשיו</small></div>`}
+function renderWlog(list){const days=cur();$('#wlogT').textContent=who?'מזג האוויר ביומן של '+P(who)[1]:'מזג האוויר ביומן';const w=list.map(id=>[id,clean(days[id]).wx]).filter(x=>x[1]);
+ $('#wlog').innerHTML=w.length?w.map(([id,x])=>`<div>${ico(x)}${parse(id).getDate()} ${HM[parse(id).getMonth()].slice(1)}<br><b>${WX.find(y=>y[0]===x)[1]}</b></div>`).join(''):'<span class="src">עוד אין ימים עם מזג אוויר ביומן.</span>'}
+function day(id){const m=cur();return m[id]=clean(m[id])}
+function renderBoard(list){list=list||tripDays();
+ $('#board').innerHTML=`<thead><tr><th>שם</th>${list.map(id=>`<th>${parse(id).getDate()}.${parse(id).getMonth()+1}</th>`).join('')}<th>ממוצע</th></tr></thead><tbody>${PEOPLE.map(p=>{const m=entries[p[0]];const vs=[];
+  const cells=list.map(id=>{const d=clean(m[id]);const v=Math.max(d.ski,d.board);if(v)vs.push(v);return `<td>${v?`<b class="n">${v}</b><svg class="st"><use href="#i-star"/></svg>`:d.act==='rest'?`<svg class="sm" aria-label="מנוחה"><use href="#i-rest"/></svg>`:'<span class="dot">·</span>'}</td>`}).join('');
+  return `<tr class="${p[0]===who?'me':''}"><th><button data-pick="${p[0]}">${avatar(p)}${p[1]}</button></th>${cells}<td><b class="n">${vs.length?(vs.reduce((x,y)=>x+y,0)/vs.length).toFixed(1):'–'}</b></td></tr>`}).join('')}</tbody>`;
+ $('#boardNote').textContent=mode!=='offline'?'הדירוג הגבוה של כל אחד בכל יום (סקי או סנובורד), מתעדכן אצל כולם. לחיצה על שם פותחת את היומן שלו.':'הדירוג הגבוה של כל אחד בכל יום (סקי או סנובורד). כרגע אין חיבור לענן, אז ייתכן שחסרים כאן עדכונים אחרונים. לחיצה על שם פותחת את היומן שלו.'}
+function refreshDay(id){const art=$('#day-'+id);if(!art)return;const d=clean(cur()[id]);
+ art.querySelector('.mini').innerHTML=miniFor(d)+'<svg class="chev"><use href="#i-chev"/></svg>';
+ const sn=art.querySelector('.snip');sn.textContent=d.note.trim()?d.note.trim().split('\n')[0]:'';renderSum(tripDays());renderWlog(tripDays());renderBoard()}
+function rerenderEditor(id){const ed=$('#day-'+id+' .editor');if(ed){const st=$('#st-'+id)?.textContent||'';ed.innerHTML=editorFor(id,clean(cur()[id]));$('#st-'+id).textContent=st}}
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.choose){openChooser();return}if(!who)return;const id=b.dataset.day||b.dataset.open;
+ if(b.dataset.open){openId=openId===id?null:id;renderDiary();if(openId)$('#day-'+openId).scrollIntoView({block:'nearest'});return}
+ const d=day(id);
+ if(b.dataset.act){d.act=d.act===b.dataset.act?'':b.dataset.act;rerenderEditor(id)}
+ else if(b.dataset.star){const k=b.dataset.star,v=+b.dataset.v;d[k]=d[k]===v?0:v;rerenderEditor(id);$(`[data-day="${id}"][data-star="${k}"][data-v="${v}"]`)?.focus()}
+ else if(b.dataset.wx){d.wx=d.wx===b.dataset.wx?'':b.dataset.wx;rerenderEditor(id)}
+ else if(b.dataset.snow){const s=b.dataset.snow;d.snow=d.snow.includes(s)?d.snow.filter(x=>x!==s):[...d.snow,s];rerenderEditor(id)}
+ else return;
+ refreshDay(id);queueSave(who,id,0)});
+$('#days').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;if(!who)return;const id=t.dataset.day;day(id).note=t.value.slice(0,3000);refreshDay(id);queueSave(who,id,900)});
+$('#days').addEventListener('focusout',()=>{setTimeout(()=>{if(needRender&&!$('#days').contains(document.activeElement))renderDiary()},50)});
+
+/* ---------- people ---------- */
+$('#whoSel').innerHTML='<option value="" disabled selected>מי את/ה?</option>'+PEOPLE.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('');
+$('#people').innerHTML=PEOPLE.map(p=>`<button data-pick="${p[0]}">${avatar(p)}${p[1]}</button>`).join('');
+function setWho(id){if(!P(id))return;const changed=who!==id;who=id;try{localStorage.setItem('gudauri-who',id)}catch(e){}
+ $('#whoSel').value=id;const av=$('#whoAv');av.textContent=P(id)[1][0];av.style.background=P(id)[2];
+ $('#diaryTitle').textContent='היומן של '+P(id)[1];$('#chooser').hidden=true;if(changed)openId=null;renderHero();renderDiary()}
+function openChooser(){$('#chooser').hidden=false;$('#people button')?.focus()}
+$('#whoSel').addEventListener('change',e=>setWho(e.target.value));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){setWho(b.dataset.pick);if(b.closest('#board'))$('#v-diary').scrollIntoView({block:'start'})}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&who)$('#chooser').hidden=true});
+
+/* ---------- storage: Supabase (open, no login) + phone cache ---------- */
+const SB='https://ebuitosnvlqintitjkud.supabase.co/rest/v1',KEY='sb_publishable_p_iw_56Ta72XlC47w7baRQ_jm7gTSeP';
+const H={apikey:KEY,'Content-Type':'application/json'};
+async function sbGet(path){const r=await fetch(SB+path,{headers:H,cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+async function sbUpsert(table,row){const r=await fetch(`${SB}/${table}?on_conflict=${table==='entries'?'id':'key'}`,{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw new Error('http '+r.status)}
+const LS='gudauri-v2',LS_OLD='alma-gudauri-v1';
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');if(o.trip&&validD(o.trip.start)&&validD(o.trip.end))trip=o.trip;
+ const e=o.entries&&typeof o.entries==='object'?o.entries:{};for(const p of PEOPLE){const m=e[p[0]];if(m&&typeof m==='object')for(const k in m)if(validD(k)&&!entries[p[0]][k])entries[p[0]][k]=clean(m[k])}
+ if(Array.isArray(o.pending))for(const k of o.pending)pending.add(k);
+ const old=JSON.parse(localStorage.getItem(LS_OLD)||'{}');if(old.days&&typeof old.days==='object')for(const k in old.days)if(validD(k)&&!entries.alma[k]){entries.alma[k]=clean(old.days[k]);pending.add('alma_'+k)}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({trip,entries,pending:[...pending]}));return true}catch(e){return false}}
+function setStatus(pid,id,t){if(pid!==who)return;const s=$('#st-'+id);if(s)s.textContent=t}
+function queueSave(pid,id,ms){const k=pid+'_'+id;pending.add(k);lsSave();clearTimeout(timers[k]);setStatus(pid,id,'…');timers[k]=setTimeout(()=>{delete timers[k];flush(pid,id)},ms)}
+async function flush(pid,id){const k=pid+'_'+id;
+ if(busy[k]){again[k]=true;return}busy[k]=true;setStatus(pid,id,'שומר…');
+ try{await sbUpsert('entries',{id:k,person:pid,day:id,data:clean(entries[pid][id])});if(!again[k])pending.delete(k);lsSave();setStatus(pid,id,'נשמר');if(mode!=='cloud')setCloud(true)}
+ catch(e){lsSave();setStatus(pid,id,'נשמר בטלפון, יישלח כשיהיה חיבור');setCloud(false)}
+ busy[k]=false;if(again[k]){again[k]=false;flush(pid,id)}}
+function setMode(cls,html){const m=$('#modeBox');m.className='mode'+(cls?' '+cls:'');m.innerHTML=`<svg><use href="#i-${cls?'info':'check'}"/></svg><span>${html}</span>`}
+function setCloud(ok){mode=ok?'cloud':'offline';setMode(ok?'':'warn',ok?'היומנים של כל הקבוצה נשמרים בענן ומסתנכרנים בין הטלפונים.':'אין כרגע חיבור לענן. מה שכותבים נשמר בטלפון ויישלח לבד כשהחיבור יחזור.');renderBoard()}
+async function pull(){
+ try{const [rows,sets]=await Promise.all([sbGet('/entries?select=id,person,day,data'),sbGet('/settings?select=key,value')]);
+  const ne={};PEOPLE.forEach(p=>ne[p[0]]={});
+  for(const r of rows){if(r&&ne[r.person]&&validD(r.day))ne[r.person][r.day]=clean(r.data)}
+  for(const k of pending){const i=k.indexOf('_');const pid=k.slice(0,i),dt=k.slice(i+1);if(entries[pid]&&entries[pid][dt]&&ne[pid])ne[pid][dt]=entries[pid][dt]}
+  entries=ne;
+  for(const r of sets){if(r.key==='trip'&&r.value&&validD(r.value.start)&&validD(r.value.end)&&r.value.start<=r.value.end)trip={start:r.value.start,end:r.value.end};if(r.key==='forecast')forecast=r.value}
+  lsSave();setCloud(true);
+  for(const k of [...pending]){const i=k.indexOf('_');const pid=k.slice(0,i),dt=k.slice(i+1);if(entries[pid]&&!busy[k]&&!timers[k])flush(pid,dt)}
+  if($('#days').contains(document.activeElement)){needRender=true;renderBoard()}else renderDiary();renderHero();renderForecast()}
+ catch(e){setCloud(false)}}
+async function initStore(){lsLoad();renderAll();if(who)setWho(who);setMode('','מתחבר לענן…');await pull();
+ setInterval(()=>{if(document.visibilityState==='visible')pull()},20000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()})}
+$('#dSave').addEventListener('click',async()=>{const a=$('#dStart').value,b=$('#dEnd').value,m=$('#dMsg');
+ if(!validD(a)||!validD(b)||a>b){m.textContent='התאריכים לא תקינים';return}trip={start:a,end:b};renderAll();lsSave();
+ try{await sbUpsert('settings',{key:'trip',value:{start:a,end:b}});m.textContent='נשמר לכל הקבוצה'}catch(e){m.textContent='נשמר בטלפון בלבד, אין חיבור'}});
+$('#copyAll').addEventListener('click',async()=>{if(!who)return;const days=cur();const txt=(P(who)[1]+'\n')+tripDays().map(id=>{const d=clean(days[id]);const a=ACTS.find(x=>x[0]===d.act);
+ return [dayTitle(id),a?a[1]:'',d.ski?'סקי '+d.ski+'/5':'',d.board?'סנובורד '+d.board+'/5':'',d.wx?WX.find(x=>x[0]===d.wx)[1]:'',d.snow.map(s=>SNOW.find(x=>x[0]===s)[1]).join(', '),d.note].filter(Boolean).join(' | ')}).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('#copyMsg').textContent='הועתק'}catch(e){$('#copyMsg').textContent='ההעתקה נחסמה בדפדפן הזה'}});
+
+/* ---------- weather ---------- */
+function renderForecast(){const b=$('#fcBox');
+ if(forecast&&Array.isArray(forecast.days)&&forecast.days.length){
+  b.innerHTML=`<h3>תחזית לימי החופשה</h3><p class="src">עודכן: <span class="upd"></span></p><div class="fc">${forecast.days.slice(0,10).map(()=>'<div><b class="d"></b><svg><use/></svg><div class="tt n"></div><div class="src x"></div></div>').join('')}</div>`;
+  b.querySelector('.upd').textContent=String(forecast.updated||'');
+  [...b.querySelectorAll('.fc>div')].forEach((el,i)=>{const f=forecast.days[i]||{};const sky=WX.some(w=>w[0]===f.sky)?f.sky:'cloud';
+   el.querySelector('.d').textContent=validD(f.date)?`${HD[parse(f.date).getDay()]} ${parse(f.date).getDate()}`:String(f.date||'');
+   el.querySelector('use').setAttribute('href','#i-'+sky);
+   el.querySelector('.tt').textContent=`${Number(f.tmin)}° / ${Number(f.tmax)}°`;
+   el.querySelector('.x').textContent=[f.snow?`שלג ${Number(f.snow)} ס״מ`:'',f.wind?`רוח ${Number(f.wind)} קמ״ש`:''].filter(Boolean).join(' · ')})}
+ else{const n=Math.round((parse(trip.start)-parse(todayIso()))/864e5);
+  b.innerHTML=`<h3>תחזית לימי החופשה</h3><p>${n>10?`תחזית אמינה לגודאורי מתפרסמת כשבוע מראש, ועד החופשה נשארו עוד <span class="n">${n}</span> ימים. עד אז, זה מה שצפוי לפי נתוני האקלים של תחילת ינואר.`:'לתחזית העדכנית ביותר היכנסו לקישורים למטה. הדף עצמו לא יכול למשוך נתונים מאתרים חיצוניים.'}</p>
+  <div class="fc"><div>${ico('sun')}<b>בממוצע</b><div class="n">‎−3° עד ‎−6°</div><div class="src">טמפרטורת יום בכפר</div></div><div>${ico('rest')}<b>בלילה</b><div class="n">‎−10° עד ‎−14°</div><div class="src">טמפרטורת לילה בכפר</div></div><div>${ico('snow')}<b>שלג</b><div>כ-3 ימים בשבוע</div><div class="src">ממוצע ינואר</div></div><div>${ico('wind')}<b>רוח</b><div>חזקה בפסגות</div><div class="src">סוגרת רכבלים עליונים</div></div></div>`}}
+
+/* ---------- map ---------- */
+const ZONES=[['גודאורי הישנה','~1,990 מ׳','הכפר המקורי, נמוך יותר ושקט יותר. מלונות Marco Polo ו-Toni, תחתית רכבל Pirveli, והמסעדות הזולות יותר.'],
+ ['ניו גודאורי','~2,160 מ׳','המרכז: הגונדולה הראשית, רוב המסעדות, הברים וחנויות ההשכרה, ספר עם כספומט. כאן נמצא המלון.'],
+ ['אזור הנופש','~2,700 מ׳','ראש הגונדולה וסוליקו: סנופארק, רכבל קודבי, בתי קפה (Vitamin, CUB, Cafe Gondola), White Rabbit ותחנת החילוץ.'],
+ ['גודאורי העליונה','~2,190 מ׳','לאורך הכביש מעל ניו גודאורי, תחתית רכבל Shino. פחות שירותים בתחתית.'],
+ ['מעבר קובי','2,963 מ׳','קו הרכס בין גודאורי לצד קובי. מגיעים אליו בגונדולת Firni.'],
+ ['צד קובי','2,000-2,960 מ׳','הצד האחורי (לכיוון קזבגי): מסלולים אדומים־שחורים, שלג קר יותר ופחות אנשים, Cafe Kobi. מגיעים בגונדולות Kobi ו-Truso.']];
+$('#zones').innerHTML=ZONES.map(z=>`<div class="card"><h3>${z[0]} <span class="src n">${z[1]}</span></h3><p>${z[2]}</p></div>`).join('');
+const L=[
+ {n:'Good Aura',t:'g',a:[2157,2710],len:2360,f:'ניו גודאורי',to:'אזור הנופש',x:[740,540],note:'הקו הראשי, דקה מבלוק 4'},
+ {n:'Firni',t:'g',a:[2710,2963],len:1992,f:'אזור הנופש',to:'מעבר קובי',x:[540,300],note:'נקרא גם Kobi Pass'},
+ {n:'Kobi',t:'g',a:[2519,2963],len:2271,f:'תחנת הביניים בצד קובי',to:'מעבר קובי',x:[180,300],note:'משרת את המסלולים בצד האחורי'},
+ {n:'Truso',t:'g',a:[2000,2519],len:2837,f:'כפר קובי, ליד הכביש',to:'תחנת הביניים',x:[70,180],note:'בעיקר לפרירייד ולירידה לכיוון קזבגי'},
+ {n:'Pirveli',t:'c',a:[1989,2147],len:928,f:'גודאורי הישנה',to:'ראש פירוולי, מעבר לסוליקו',x:[940,870],note:'סקי לילה בשישי ושבת'},
+ {n:'Soliko',t:'c',a:[2146,2689],len:2231,f:'ראש פירוולי',to:'אזור הנופש (Vitamin, CUB)',x:[870,720],note:'כיסאות סגורים'},
+ {n:'New Goodaura',t:'c',a:[2192,2560],len:1300,f:'ניו גודאורי',to:'אמצע ההר',x:[760,690],note:'כיסאות סגורים. רק למי שגולש חזרה למטה'},
+ {n:'Kikilo',t:'c',a:[2500,2750],len:1400,f:'אמצע ההר',to:'קערות אמצע ההר',x:[800,790],note:'כיסאות סגורים. מסלולים תלולים יותר'},
+ {n:'Shino',t:'c',a:[2187,2724],len:2352,f:'גודאורי העליונה, ליד הכביש',to:'אזור הסנופארק',x:[500,440],note:'כיסא פתוח, ארוך'},
+ {n:'Kudebi',t:'c',a:[2665,2993],len:1230,f:'אזור הנופש',to:'פסגת קודבי',x:[640,660],note:'כיסאות סגורים. הנקודה הגבוהה שפועלת'},
+ {n:'Snow Park',t:'d',a:[2720,2850],len:620,f:'סנופארק',to:'ראש הפארק',note:'גרירה, לקפיצות ולמסילות'},
+ {n:'Bombora',t:'d',a:[2700,2800],len:257,f:'ליד הסנופארק',to:'',note:'גרירה למתחילים'},
+ {n:'Zuma',t:'d',a:[2150,2210],len:317,f:'ראש פירוולי',to:'תחנת ניו גודאורי',x:[870,770],note:'גרירה למתחילים'},
+ {n:'Alpina',t:'d',a:[2252,2298],len:220,f:'מלון Alpina',to:'',note:'גרירה קצרה'},
+ {n:'Magic carpet',t:'d',a:[2200,2225],len:150,f:'ניו גודאורי',to:'',note:'מסוע למתחילים'}];
+const TY={g:'גונדולה',c:'כיסאות',d:'גרירה / מסוע'};
+$('#ltable').innerHTML=`<thead><tr><th>קו</th><th>סוג</th><th>מ-</th><th>עד</th><th class="num">גובה</th><th class="num">אורך</th><th>הערה</th></tr></thead><tbody>${L.map(l=>`<tr><td><b class="n">${l.n}</b></td><td>${TY[l.t]}</td><td>${l.f}</td><td>${l.to}</td><td class="num n">${l.a[0].toLocaleString('en')}-${l.a[1].toLocaleString('en')} מ׳</td><td class="num n">${l.len.toLocaleString('en')} מ׳</td><td>${l.note}</td></tr>`).join('')}</tbody>`;
+(function drawMap(){const s=$('#lmap');const y=a=>520-(a-1950)*470/1100;let o='';
+ for(const a of[2000,2250,2500,2750,3000])o+=`<line x1="40" x2="955" y1="${y(a)}" y2="${y(a)}" style="stroke:var(--line)" stroke-dasharray="3 5"/><text x="6" y="${y(a)+4}" font-size="12" style="fill:var(--mute)" direction="ltr" text-anchor="start">${a.toLocaleString('en')}</text>`;
+ o+=`<rect x="415" y="${y(2765)}" width="330" height="${y(2645)-y(2765)}" rx="24" style="fill:var(--chip)"/><text x="492" y="${y(2700)+5}" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--ink)">אזור הנופש</text>`;
+ const bands=[[870,955,'גודאורי הישנה'],[690,810,'ניו גודאורי'],[440,560,'גודאורי העליונה'],[40,250,'צד קובי']];
+ for(const[a,b,t]of bands)o+=`<rect x="${a}" y="${y(1975)}" width="${b-a}" height="24" rx="12" style="fill:var(--chip)"/><text x="${(a+b)/2}" y="${y(1975)+16}" font-size="13" text-anchor="middle" style="fill:var(--ink)">${t}</text>`;
+ const col={g:'var(--blue)',c:'var(--red)',d:'var(--mute)'},w={g:7,c:5,d:3};const st=new Map();
+ for(const l of L){if(!l.x)continue;o+=`<line x1="${l.x[0]}" y1="${y(l.a[0])}" x2="${l.x[1]}" y2="${y(l.a[1])}" style="stroke:${col[l.t]}" stroke-width="${w[l.t]}" stroke-linecap="round" ${l.t==='d'?'stroke-dasharray="6 5"':''}/>`;
+  st.set(l.x[0]+','+l.a[0],[l.x[0],l.a[0]]);st.set(l.x[1]+','+l.a[1],[l.x[1],l.a[1]])}
+ for(const[x,a]of st.values())o+=`<circle cx="${x}" cy="${y(a)}" r="6" style="fill:var(--card);stroke:var(--ink)" stroke-width="2.5"/>`;
+ o+=`<circle cx="740" cy="${y(2157)}" r="11" fill="none" style="stroke:var(--red)" stroke-width="3"/>`;
+ const lab=[[893,y(2040),'Pirveli','end'],[818,y(2125),'Zuma','middle'],[814,y(2420),'Soliko','start'],[628,y(2400),'Good Aura','end'],[686,y(2610),'New Goodaura','middle'],[810,y(2640),'Kikilo','start'],[458,y(2450),'Shino','end'],[638,y(2850),'Kudebi','end'],[430,y(2805),'Firni','middle'],[226,y(2790),'Kobi','end'],[112,y(2250),'Truso','end']];
+ for(const[x,yy,t,an]of lab)o+=`<text x="${x}" y="${yy}" font-size="14" font-weight="700" style="fill:var(--ink);stroke:var(--card)" text-anchor="${an}" direction="ltr" paint-order="stroke" stroke-width="4">${t}</text>`;
+ const pl=[[660,y(2993)-14,'פסגת קודבי 2,993'],[300,y(2963)-14,'מעבר קובי 2,963'],[740,y(2157)+30,'בלוק 4'],[248,y(2519)+5,'תחנת ביניים'],[122,y(2000)+5,'כפר קובי']];
+ for(const[x,yy,t]of pl)o+=`<text x="${x}" y="${yy}" font-size="13" text-anchor="middle" style="fill:var(--mute);stroke:var(--card)" paint-order="stroke" stroke-width="4">${t}</text>`;
+ s.innerHTML=o})();
+const R=[['מהמלון למעלה',['דקת הליכה מבלוק 4 לגונדולת Good Aura','עלייה ל-2,710 מ׳, לאזור הנופש: סנופארק, Cafe Gondola ו-The 5 Lari Spot','מכאן גולשים כמעט לכל כיוון בצד גודאורי']],
+ ['לפסגה',['Good Aura עד אזור הנופש','רכבל Kudebi עד 2,993 מ׳','גלישה אדומה למטה, ובימים בהירים נוף לכל הקווקז']],
+ ['לצד קובי',['Good Aura ואז Firni עד מעבר קובי (2,963 מ׳)','גלישה בצד האחורי וחזרה למעלה בגונדולת Kobi','שימי לב לשעה ולרוח. אם הרכבלים העליונים נסגרים, החזרה היא במונית מכפר קובי']],
+ ['לקפה עם נוף',['Vitamin Cafe ו-CUB נמצאים בראש סוליקו, באזור הנופש','מגיעים עם הגונדולה מהמלון, או מגודאורי הישנה ב-Pirveli ואז Soliko','רוב הרכבלים אפשר לקחת גם למטה']],
+ ['לגודאורי הישנה ובחזרה',['גלישה למטה לאזור Marco Polo','חזרה ב-Pirveli, ואז גרירת Zuma לתחנת ניו גודאורי','או Pirveli ואז Soliko ישר לאזור הנופש']],
+ ['ימי למידה',['מסוע ו-Zuma בניו גודאורי, ליד המלון','Bombora ליד הסנופארק','בגרירות קשה יותר עם סנובורד. בהתחלה עדיף להתאמן ברכבלי כיסאות וגונדולות']]];
+$('#routes').innerHTML=R.map(r=>`<div class="card route"><h3>${r[0]}</h3><ol>${r[1].map(x=>`<li>${x}</li>`).join('')}</ol></div>`).join('');
+
+/* ---------- food & gear ---------- */
+const F=[
+ {n:'Drunk Cherry',q:'Drunk Cherry Restaurant Gudauri',z:'village night',v:'vegan',tel:'+995 599 990 091',w:'ניו גודאורי, בבלוק 4, בניין המלון',d:'המקום הכי פופולרי לארוחת ערב: אוכל גאורגי, המבורגרים ופיצה, ובערב די־ג׳יי והופעות חיות. יקר מהממוצע ותמיד מלא, אז מזמינים שולחן יום מראש. בלי הזמנה יש שולחנות משותפים.',vd:'לטבעונים: המבורגר טבעוני משעועית וכוסמת עם פסטו, פיצה טבעונית ומגש חומוס. ה״פסטה ורדורה״ לא טבעונית, כי הפסטה עשויה עם ביצה.',p:'$$$'},
+ {n:'Gradusi',z:'village',w:'ניו גודאורי, ליד הרכבל',d:'ביס מהיר לפני שעולים שוב. בשעות עומס השירות איטי.',p:'$$'},
+ {n:'Vitamin Cafe',q:'Cafe Vitamin Gudauri',z:'mountain',v:'vegan',vd:'יש ירקות על הגריל, ומבקרים מציינים שיש גם אפשרויות טבעוניות.',w:'ראש סוליקו, ~2,600 מ׳',d:'בית הקפה המפורסם על ההר: ערסלים ופינות ישיבה מול ההרים, שוקו חם, חצ׳אפורי ומרקים. יקר (מרק או סלט כ-30 ₾, חצ׳אפורי מ-35 ₾), והקפה מקבל ביקורות מעורבות.',p:'$$$'},
+ {n:'CUB',z:'mountain',v:'veganq',w:'ראש סוליקו',d:'אוכל גאורגי ופאן־אסייתי, בדרך כלל פחות עמוס משכניו. פתוח בערך 10:00-17:00.',p:'$$'},
+ {n:'Soliko',z:'mountain',w:'אמצע ההר',d:'בקתת עץ עם מרפסת ומוזיקה חיה. עצירה טובה ליום שמש.',p:'$$'},
+ {n:'Cafe Gondola',z:'mountain',v:'veg',w:'אזור הנופש',d:'מאפים ביתיים ממולאים בגבינה, כרוב ועוד, בערך 5 ₾. צהריים זולים על ההר.',p:'$'},
+ {n:'The 5 Lari Spot',z:'mountain',w:'ראש הגונדולה',d:'נשנושים זולים, הכל ב-5 ₾.',p:'$'},
+ {n:'Cafe Kobi',z:'mountain',w:'צד קובי, מתחת לראש הגונדולה',d:'עצירה כשגולשים בצד האחורי.',p:'$$'},
+ {n:'Pasanauri',z:'village',v:'veganq',w:'גודאורי הישנה, על הכביש',d:'הכי משתלם: רשת גאורגית מטביליסי. חינקלי 2.5 ₾ ליחידה, חצ׳אפורי אימרולי 25 ₾. המנות קטנות.',p:'$'},
+ {n:'Nadiani',z:'village',v:'veganq',w:'גודאורי',d:'מרקים טובים וחצ׳אפורי, באווירה נעימה.',p:'$$'},
+ {n:'Spartak Cafe',z:'village',v:'veganq',w:'גודאורי',d:'הבעלים מבשל ומגיש בעצמו. אירוח גאורגי חם, ולפעמים כוסית צ׳אצ׳ה בדרך החוצה.',p:'$$'},
+ {n:'Haveli',q:'Haveli Restaurant Gudauri',z:'village',v:'veganq',w:'גודאורי',d:'מסעדה הודית ופקיסטנית עם דירוג גבוה בגוגל, להפסקה מגבינה ובצק.',vd:'מבקרים משבחים במיוחד את המנות הצמחוניות. דאל ומנות חומוס הודיות הן בדרך כלל טבעוניות, אבל כדאי לשאול על גהי ושמנת.',p:'$$'},
+ {n:'המלון הכשר: Gudauri Inn',q:'Gudauri Inn',z:'village',k:1,w:'מלון Gudauri Inn, כ-700 מ׳ מהרכבל הקרוב (יש הסעה חינם לרכבל)',d:'המלון שבו קשת טורס מפעילה חופשות כשרות למהדרין בגודאורי, עם חצי פנסיון ושבתות במלון. בקיץ 2026 היו שם קבוצות מישראל, והחברה נערכת גם לעונת הסקי 2027. מטייל ישראלי שאכל שם כתב שהאוכל "לא משהו".',kd:'לא מצאתי אם המסעדה פתוחה למי שלא מתארח במלון ובאילו תאריכים היא פועלת בחורף. כדאי לברר מראש עם קשת טורס או עם המלון, ולשאול על תעודת הכשרות.',p:''},
+ {n:'Hotel Donate',z:'village',v:'vegan',tel:'+995 551 532 347',w:'מסעדת המלון, Gudauri Hotel Ln',d:'מסעדה אירופית וגאורגית במלון, מהידידותיות ביותר לטבעונים בגודאורי.',vd:'מרקים טבעוניים ומנות עיקריות עם פטריות ושעועית. הצוות מסביר מה יש בכל מנה ומתאים מנות לפי בקשה.',p:'$$'},
+ {n:'Al Khalij',q:'Al Khaleej Restaurant Gudauri',z:'village',v:'vegan',tel:'+995 599 299 010',w:'ליד Smart Market, מאחורי תחנת המשטרה',d:'מסעדה ערבית והודית זולה. מזומן בלבד, פתוח 11:00-22:00.',vd:'דאל צהוב, אורז מוקפץ, חומוס ומרק עדשים.',p:'$'},
+ {n:'Black Dog Bar',z:'night',w:'ניו גודאורי',d:'הבר של המקומיים: בירות קראפט (פיינט כ-13 ₾) ונשנושים. בערבים לפעמים רוקדים על השולחנות.',p:'$$'},
+ {n:'Gudauri Travel Bar',z:'night',w:'ניו גודאורי',d:'הכתובת לקוקטיילים.',p:'$$'},
+ {n:'White Rabbit',z:'night mountain',w:'ליד הסנופארק',d:'בר איגלו לאפטר־סקי: די־ג׳יי, פינג־פונג וקהל צעיר.',p:'$$'}];
+const ZN={village:'בכפר',mountain:'על ההר',night:'בר'};
+const MQ=f=>f.q||(f.n+' Gudauri');
+const GM=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const OM=q=>'https://www.openstreetmap.org/search?query='+encodeURIComponent(q);
+const VT={vegan:'<span class="tag vegan">מנות טבעוניות</span>',veganq:'<span class="tag vq">מנות טבעוניות: לשאול</span>',veg:'<span class="tag veg">מנות צמחוניות</span>'};
+const VZ={vegan:' veg vegan vok',veganq:' veg vegan',veg:' veg'};
+$('#fcards').innerHTML=F.map(f=>`<div class="card" data-z="${f.z}${VZ[f.v]||''}${f.k?' kosher':''}"><span class="price n">${f.p}</span><h3><bdi>${f.n}</bdi></h3><div class="where">${ico('pin')}${f.w}</div><p>${f.d}</p>${f.vd?`<p class="vd">${f.vd}</p>`:''}${f.kd?`<p class="kd">${f.kd}</p>`:''}${f.tel?`<p class="src">להזמנות: <span class="n">${f.tel}</span></p>`:''}<p class="src"><a href="${esc(GM(MQ(f)))}" target="_blank" rel="noopener">פתיחה בגוגל מפות</a></p><div style="margin-top:8px">${f.z.split(' ').map(z=>`<span class="tag">${ZN[z]}</span>`).join('')}${VT[f.v]||''}${f.k?'<span class="tag kosher">כשר</span>':''}</div></div>`).join('');
+$('#ffilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#ffilt').children)x.setAttribute('aria-pressed',x===b);
+ $('#fcards').classList.toggle('vfirst',b.dataset.f==='vegan');$('#fullnote').hidden=b.dataset.f!=='full';
+ for(const c of $('#fcards').children)c.classList.toggle('hide',b.dataset.f!=='all'&&!c.dataset.z.split(' ').includes(b.dataset.f))});
+const X=[['צאר באני (Tsar Bani)','בכניסה לניו גודאורי','שלוש בקתות אדים מעץ אשור, עד שישה אנשים בכל אחת. מזמינים אונליין או במקום.'],
+ ['Sauna Luxe','בקומת קרקע של בניין בניו גודאורי','סאונה מ-150 ₾ לאדם לשעתיים, עיסוי מ-140 ₾.'],
+ ['רחיפה בטנדם','ממש ליד בלוק 4','טיסה של כ-10 דקות מעל המדרונות, מ-300 ₾. חברות הרחיפה יושבות פחות מ-100 מטר מהבניין.'],
+ ['החלקה על הקרח','ניו גודאורי','משטח החלקה שפתוח אחר הצהריים ובערב.'],
+ ['אנדרטת הידידות (פנורמה)','כ-6 ק״מ, 15 דקות נסיעה','פסיפס סובייטי מעל תהום, תצפית מפורסמת. מונית הלוך ושוב 70-80 ₾. בערפל לא רואים כלום.'],
+ ['יום בקזבגי','דרך גונדולות קובי','גונדולות עד כפר קובי (90 ₾ הלוך ושוב בלי כרטיס סקי), מונית לסטפנצמינדה 80-100 ₾, ומשם דליקה לכנסיית גרגטי.']];
+$('#xcards').innerHTML=X.map(x=>`<div class="card"><h3>${x[0]}</h3><div class="where">${ico('pin')}${x[1]}</div><p>${x[2]}</p></div>`).join('');
+const RS=[['Aviator Ski Rental','ניו גודאורי, New Gudauri Suites בלוק 5','סקי וסנובורד, נעליים וביגוד, ושירות לציוד. ההמלצה של Vagabond, עם הנחה למי שלוקח אצלם שיעור.'],
+ ['Podkat','גודאורי','הבחירה של Vagabond לסנובורדים.','https://podkatrental.com'],
+ ['Burusports','גודאורי','סט סקי (מגלשיים, מקלות ונעליים) 40 ₾ ליום, סט פרירייד עם נעליים קשיחות 50 ₾, ערכת מפולות מ-25$.'],
+ ['Gudauri Boom','גודאורי','סט סקי 50-100 ₾, סט סנובורד 70-100 ₾ לפי גיל הציוד, ביגוד מ-30 ₾. גם בית ספר.'],
+ ['Mogzauri / Marco Polo Ski Rent','מרכז גודאורי וגודאורי הישנה','השכרות של מלונות. במוגזאורי השירות לפעמים מהיר יותר בשעות עומס.'],
+ ['Boarderwalk','משלוח עד הדירה','מביאים את הציוד לדירה. אפשר להזמין מראש אונליין.']];
+$('#rcards').innerHTML=RS.map(r=>`<div class="card"><h3><bdi>${r[0]}</bdi></h3><div class="where">${ico('pin')}${r[1]}</div><p>${r[2]}</p>${r[3]?`<p><a href="${r[3]}" target="_blank" rel="noopener">לאתר</a></p>`:''}${/משלוח/.test(r[1])?'':`<p class="src"><a href="${esc(GM(r[0].split(' / ')[0]+' Gudauri'))}" target="_blank" rel="noopener">פתיחה בגוגל מפות</a></p>`}</div>`).join('');
+const SC=[['Vagabond Adventures','מדריכים דוברי אנגלית, שיעורים פרטיים וקבוצתיים בסקי ובסנובורד, וגם פרירייד וטיולי שלגים. שיעור פרטי של חצי יום מ-140$.','WhatsApp <span class="n">+995 599 865 006</span>','https://vagabondskischool.ge/gudauri/'],
+ ['Gudauri School: נשים מלמדות נשים','תוכנית שבה מדריכות מלמדות נשים: אינטנסיב של 3 ימים ב-1,200 ₾, או שיעור פרטי ב-150 ₾ לשעה.','',''],
+ ['Ski Gudauri','נוסד ב-2013 על ידי מאמן מרוצים איטלקי ומתחרה אולימפי גאורגי. סקי וסנובורד, מדריכים עם הסמכה בינלאומית, ואפשר לשלב עם השכרה.','','https://www.skigudauri.ge/'],
+ ['Ride Gudauri','סקי וסנובורד מרמת מתחילים ועד מתקדמים: פניות נקיות, שליטה ומסלולים תלולים. יש גם השכרת סנובורד.','','https://www.ridegudauri.com/'],
+ ['Gudauri Boom','שיעור 130 ₾ לשעה, ו-50 ₾ לכל משתתף נוסף. גם פרירייד.','',''],
+ ['Snowlab','ממוקד פרירייד: תוכניות של 1, 3 ו-5 ימים עם הדרכת מפולות ועזרה ראשונה. יום אחד 75 €.','','']];
+$('#scards').innerHTML=SC.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p>${s[2]?`<p class="src">${s[2]}</p>`:''}${s[3]?`<p><a href="${s[3]}" target="_blank" rel="noopener">לאתר</a></p>`:''}</div>`).join('');
+
+/* ---------- lari -> shekel ---------- */
+const ILS=1.16;
+function addILS(root){
+ const re=/(\d[\d,]*(?:\.\d+)?)(?:\s*-\s*(\d[\d,]*(?:\.\d+)?))?\s*₾/g;
+ const cv=t=>{const x=parseFloat(t.replace(/,/g,''))*ILS;return (x>=100?Math.round(x/5)*5:Math.round(x)).toLocaleString('en')};
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('₾')&&!n.parentElement.closest('script,style,.ils')?1:2});
+ const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ for(const node of nodes){const txt=node.nodeValue,frag=document.createDocumentFragment();let last=0,m;re.lastIndex=0;
+  while((m=re.exec(txt))){frag.append(txt.slice(last,m.index));
+   const lari=document.createElement('span');lari.className='n';lari.textContent=m[0];
+   const ils=document.createElement('span');ils.className='ils';const num=document.createElement('span');num.className='n';
+   num.textContent=(m[2]?cv(m[1])+'-'+cv(m[2]):cv(m[1]))+' ₪';ils.append(m[2]?'(':'(כ-',num,')');
+   frag.append(lari,' ',ils);last=re.lastIndex}
+  if(!last)continue;frag.append(txt.slice(last));const par=node.parentElement;node.replaceWith(frag);
+  if(par.classList.contains('n'))par.classList.remove('n')}}
+/* ---------- places map ---------- */
+{const PG=[['המלון, הרכבל והמלון הכשר',[['GVC New Gudauri, בלוק 4','GVC New Gudauri Block-4'],['תחתית הגונדולה, ניו גודאורי','Gudauri Ski Resort Redco New'],['המלון הכשר: Gudauri Inn','Gudauri Inn']]],
+ ['מסעדות ובתי קפה',F.filter(f=>!f.k&&!(f.z.split(' ').includes('night')&&!f.z.includes('village'))).map(f=>[f.n,MQ(f)])],
+ ['ברים ואפטר־סקי',F.filter(f=>f.z.split(' ').includes('night')&&!f.z.includes('village')).map(f=>[f.n,MQ(f)])],
+ ['השכרת ציוד',RS.filter(r=>!/משלוח/.test(r[1])).map(r=>[r[0],r[0].split(' / ')[0]+' Gudauri'])],
+ ['אחרי הגלישה',[['צאר באני','Tsar Bani Gudauri'],['אנדרטת הידידות','Friendship Monument Gudauri']]]];
+ $('#plist').innerHTML=PG.map(g=>`<h4>${g[0]}</h4>`+g[1].map(([n,q],i)=>`<button data-q="${esc(q)}" data-n="${esc(n)}" aria-pressed="${g===PG[0]&&i===0}">${ico('pin')}<bdi>${esc(n)}</bdi></button>`).join('')).join('');
+ $('#plist').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;
+  for(const x of $('#plist').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
+  const q=b.dataset.q;$('#pTitle').textContent=b.dataset.n;$('#gLink').href=GM(q);$('#oLink').href=OM(q);
+  const fr=$('#gframe');if(fr)fr.src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&hl=iw&output=embed';
+  if(matchMedia('(max-width:900px)').matches)$('.pmap').scrollIntoView({block:'nearest'})});}
+function renderAll(){renderHero();renderDiary();renderForecast();$('#dStart').value=trip.start;$('#dEnd').value=trip.end}
+try{const w=localStorage.getItem('gudauri-who');if(P(w))who=w}catch(e){}
+renderAll();addILS(document.body);if(who)setWho(who);route();if(!who)openChooser();initStore();
+}
+</script>
+</body>
+</html>
