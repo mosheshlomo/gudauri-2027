@@ -144,6 +144,25 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--mute);font-weight:500}
 td.num{text-align:end;white-space:nowrap}
+.packbar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:18px}
+.pk-prog{flex:1 1 260px;display:flex;align-items:center;gap:10px}.pk-prog b{font-family:"Secular One",sans-serif;font-weight:400;font-size:26px;color:var(--blue)}
+.bar{flex:1;height:10px;border-radius:5px;background:var(--chip);overflow:hidden;min-width:80px}.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:5px;transition:width .3s}
+.pk-hide{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.pk-hide input{width:20px;height:20px;accent-color:var(--blue)}
+.pk-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pk-add input,.pk-add select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}.pk-add input{flex:1 1 220px}
+#pkList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px;align-items:start}
+.pk-cat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px}.pk-cat h4{margin:4px 6px 6px;font-size:17px;display:flex;justify-content:space-between}
+.pk-item{display:flex;align-items:center;gap:4px;min-height:48px;border-top:1px solid var(--line)}.pk-cat h4+.pk-item{border-top:0}
+.pk-check{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.pk-check:not([aria-pressed=true])::after{content:"";width:22px;height:22px;border:2px solid var(--mute);border-radius:50%;box-sizing:border-box}
+.pk-check svg{width:26px;height:26px;color:var(--green)}
+.pk-text{flex:1;min-width:0;overflow-wrap:anywhere}.pk-item.done .pk-text{text-decoration:line-through;color:var(--mute)}
+.pk-ic{all:unset;box-sizing:border-box;flex:none;width:40px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--mute);border-radius:10px}.pk-ic svg{width:18px;height:18px}.pk-ic:hover{background:var(--chip);color:var(--ink)}
+.pk-check:focus-visible,.pk-ic:focus-visible{outline:3px solid var(--red)}
+.pk-edit{flex:1;min-width:0;font:inherit;font-size:16px;min-height:40px;border:1px solid var(--blue);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.pk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pk-row{display:grid;grid-template-columns:auto minmax(0,7em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.pk-row:first-child{border-top:0}
+#pkMsg button{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;margin-inline-start:8px}
+@media(max-width:700px){#pkList{grid-template-columns:minmax(0,1fr)}}
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:16px;margin-top:12px;align-items:start}
 .plist{max-height:540px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px}
 .plist h4{margin:12px 8px 4px;font-size:14px;font-weight:500;color:var(--mute)}
@@ -194,6 +213,8 @@ footer ul{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:32px}foo
  <symbol id="i-rest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3l3 18M12 3l3 18"/><path d="M6.3 7.5h5M8.7 16.5h5"/><path d="M18 4v16M18 4a2 2 0 0 1 2 2"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.6"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01" stroke-width="2.4"/></symbol>
@@ -206,6 +227,7 @@ footer ul{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:32px}foo
  <div class="whobox"><span class="av" id="whoAv" aria-hidden="true">?</span><select id="whoSel" aria-label="מי גולש/ת"></select></div>
  <nav class="tabs" aria-label="עמודי האתר">
   <a href="#diary"><svg><use href="#i-cal"/></svg>יומן גלישה</a>
+  <a href="#pack"><svg><use href="#i-check"/></svg>רשימת ציוד</a>
   <a href="#weather"><svg><use href="#i-sun"/></svg>מזג אוויר</a>
   <a href="#map"><svg><use href="#i-map"/></svg>מפה וקווים</a>
   <a href="#hotel"><svg><use href="#i-bed"/></svg>המלון</a>
@@ -295,6 +317,7 @@ footer ul{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:32px}foo
      <li><svg><use href="#i-check"/></svg><span>להזמין מראש שולחן ב-Drunk Cherry, ציוד ושיעורים: 3-7 בינואר עוד בתוך עונת החגים המקומית.</span></li>
      <li><svg><use href="#i-check"/></svg><span>קרם הגנה SPF 50 מהבית, הוא יקר מאוד בגודאורי.</span></li>
      <li><svg><use href="#i-check"/></svg><span>סים של Magti (הכי אמין בהרים). אין חנות בגודאורי, אז קונים בטביליסי.</span></li>
+     <li><svg><use href="#i-check"/></svg><span>לעבור על <a href="#pack">רשימת הציוד האישית</a> ולסמן מה כבר נארז.</span></li>
      <li><svg><use href="#i-check"/></svg><span>קצת מזומן בלארי. יש כספומט של Bank of Georgia בתוך הספר בניו גודאורי, וכרטיסי אשראי מתקבלים ברוב המקומות.</span></li>
     </ul>
    </div>
@@ -321,6 +344,19 @@ footer ul{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:32px}foo
   <div class="dates"><label>מ-<input type="date" id="dStart"></label><label>עד<input type="date" id="dEnd"></label><button class="btn" id="dSave">שמירה</button><span class="status" id="dMsg"></span></div>
  </details>
  <div style="margin-top:14px"><button class="btn ghost" id="copyAll">העתקת כל היומן כטקסט</button> <span class="status" id="copyMsg"></span></div>
+</div></section>
+
+<!-- PACKING -->
+<section class="view band" id="v-pack" hidden><div class="wrap">
+ <h2 id="packTitle">רשימת הציוד</h2>
+ <p class="lead">רשימה אישית לכל אחד: מסמנים מה כבר נארז, מוסיפים פריטים, עורכים ומוחקים. הרשימה נשמרת בענן ומופיעה בכל טלפון, וכדי לראות רשימה של מישהו אחר מחליפים משתמש בתפריט שלמעלה.</p>
+ <div class="card packbar"><div class="pk-prog"><b class="n" id="pkCount">0/0</b><span>נארזו</span><div class="bar"><i id="pkBar"></i></div></div><label class="pk-hide"><input type="checkbox" id="pkHide">להציג רק מה שעוד לא נארז</label></div>
+ <form class="pk-add" id="pkAdd" autocomplete="off"><input id="pkNew" maxlength="80" placeholder="פריט חדש, למשל מטען לגו־פרו" aria-label="פריט חדש"><select id="pkCat" aria-label="קטגוריה"></select><button class="btn" type="submit">הוספה</button></form>
+ <p class="status" id="pkMsg" role="status"></p>
+ <div id="pkList"></div>
+ <div class="pk-actions"><button class="btn ghost" id="pkUncheck" type="button">ביטול כל הסימונים</button><button class="btn ghost" id="pkReset" type="button">חזרה לרשימה הבסיסית</button><button class="btn ghost" id="pkCopy" type="button">העתקת הרשימה</button></div>
+ <h3 style="margin-top:28px">מצב האריזה של הקבוצה</h3>
+ <div class="card" id="pkGroup" style="margin-top:10px;padding:6px 16px"></div>
 </div></section>
 
 <!-- WEATHER -->
@@ -550,7 +586,7 @@ function clean(o){o=o&&typeof o==='object'?o:{};const n=v=>Math.max(0,Math.min(5
 const has=d=>d&&(d.act||d.ski||d.board||d.wx||d.snow.length||d.note.trim());
 
 /* ---------- routing ---------- */
-const VIEWS=['home','diary','weather','map','hotel','food','gear'];
+const VIEWS=['home','diary','pack','weather','map','hotel','food','gear'];
 function route(){let h=location.hash.slice(1);if(P(h)){setWho(h);h='home'}const v=VIEWS.includes(h)?h:'home';
  for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
  for(const a of document.querySelectorAll('.tabs a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
@@ -636,11 +672,58 @@ $('#whoSel').innerHTML='<option value="" disabled selected>מי את/ה?</option
 $('#people').innerHTML=PEOPLE.map(p=>`<button data-pick="${p[0]}">${avatar(p)}${p[1]}</button>`).join('');
 function setWho(id){if(!P(id))return;const changed=who!==id;who=id;try{localStorage.setItem('gudauri-who',id)}catch(e){}
  $('#whoSel').value=id;const av=$('#whoAv');av.textContent=P(id)[1][0];av.style.background=P(id)[2];
- $('#diaryTitle').textContent='היומן של '+P(id)[1];$('#chooser').hidden=true;if(changed)openId=null;renderHero();renderDiary()}
+ $('#diaryTitle').textContent='היומן של '+P(id)[1];$('#chooser').hidden=true;if(changed)openId=null;renderHero();renderDiary();renderPack()}
 function openChooser(){$('#chooser').hidden=false;$('#people button')?.focus()}
 $('#whoSel').addEventListener('change',e=>setWho(e.target.value));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){setWho(b.dataset.pick);if(b.closest('#board'))$('#v-diary').scrollIntoView({block:'start'})}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&who)$('#chooser').hidden=true});
+
+/* ---------- packing lists ---------- */
+const PKC=[['docs','מסמכים וכסף'],['ski','ביגוד לגלישה'],['gear','ציוד גלישה'],['apres','אחרי הגלישה'],['care','בריאות וטיפוח'],['tech','אלקטרוניקה'],['misc','שונות']];
+const PKD=[['docs','דרכון'],['docs','ביטוח נסיעות עם הרחבה לספורט חורף'],['docs','אישורי טיסה והזמנת המלון'],['docs','כרטיס אשראי'],['docs','מזומן (לארי, או דולרים להמרה)'],
+ ['ski','מעיל סקי'],['ski','מכנסי סקי'],['ski','חולצה תרמית'],['ski','מכנסיים תרמיים'],['ski','פליז או שכבת ביניים'],['ski','גרבי סקי (3 זוגות)'],['ski','כפפות, ועוד זוג רזרבי'],['ski','באף או צווארון'],['ski','כובע גרב'],['ski','מסכת סקי (גוגלס)'],['ski','משקפי שמש'],
+ ['gear','קסדה (אפשר גם לשכור)'],['gear','נעלי סקי או סנובורד, אם יש'],['gear','מגני גב ופרק כף יד לסנובורד'],['gear','תיק גב קטן ליום על ההר'],
+ ['apres','מעיל חם לערב'],['apres','נעלי חורף עם סוליה אחיזה'],['apres','בגדים לערב'],['apres','בגד ים לבריכה ולספא'],['apres','כפכפים'],
+ ['care','קרם הגנה SPF 50'],['care','שפתון עם הגנה'],['care','תרופות אישיות'],['care','משככי כאבים'],['care','פלסטרים לשלפוחיות'],['care','קרם לחות'],['care','אטמי אוזניים'],
+ ['tech','טלפון ומטען'],['tech','סוללה ניידת (בקור הסוללה נגמרת מהר)'],['tech','מתאם לשקע אירופאי'],['tech','מצלמה או גו־פרו'],
+ ['misc','מחממי ידיים'],['misc','בקבוק מים תרמי'],['misc','חטיפים לרכבל']];
+let packs={},lastDel=null,resetArm=0;const ppend=new Set(),pTimer={},pBusy={},pAgain={};
+const defPack=()=>PKD.map((x,n)=>({i:'d'+n,c:x[0],t:x[1],d:false}));
+function cleanPack(a){if(!Array.isArray(a))return [];const seen=new Set();return a.slice(0,200).map(x=>({i:String(x&&x.i||'').slice(0,20),c:PKC.some(c=>c[0]===(x&&x.c))?x.c:'misc',t:String(x&&x.t||'').trim().slice(0,80),d:!!(x&&x.d)})).filter(x=>/^[a-z0-9]+$/i.test(x.i)&&x.t&&!seen.has(x.i)&&seen.add(x.i))}
+const myPack=()=>packs[who]||(packs[who]=defPack());
+const rid=()=>Math.random().toString(36).slice(2,10);
+function pkMsg(t,undo){const m=$('#pkMsg');m.textContent=t;if(undo){const b=document.createElement('button');b.type='button';b.id='pkUndo';b.textContent='ביטול';m.append(b)}}
+function savePack(ms){const pid=who;packs[pid]=cleanPack(packs[pid]);ppend.add(pid);lsSave();pkMsg('…');clearTimeout(pTimer[pid]);pTimer[pid]=setTimeout(()=>{delete pTimer[pid];flushPack(pid)},ms??400)}
+async function flushPack(pid){if(pBusy[pid]){pAgain[pid]=true;return}pBusy[pid]=true;
+ try{await sbUpsert('packing',{person:pid,data:{items:packs[pid]}});if(!pAgain[pid])ppend.delete(pid);lsSave();if(pid===who&&!$('#pkUndo'))pkMsg('נשמר')}
+ catch(e){lsSave();if(e.status===401||e.status===403){pBusy[pid]=false;relock('הקוד השתנה. צריך להזין את הקוד החדש.');return}if(pid===who)pkMsg('נשמר בטלפון, יישלח כשיהיה חיבור')}
+ pBusy[pid]=false;if(pAgain[pid]){pAgain[pid]=false;flushPack(pid)}}
+$('#pkCat').innerHTML=PKC.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
+function renderPack(){const box=$('#pkList');
+ if(!who){$('#packTitle').textContent='רשימת הציוד';box.innerHTML='<div class="card"><p style="margin:0 0 12px">כדי לראות רשימה צריך לבחור משתמש.</p><button class="btn" data-choose="1" type="button">מי גולש/ת?</button></div>';$('#pkCount').textContent='0/0';$('#pkBar').style.width='0';renderPackGroup();return}
+ $('#packTitle').textContent='רשימת הציוד של '+P(who)[1];
+ const items=packs[who]||defPack(),done=items.filter(x=>x.d).length,hide=$('#pkHide').checked;
+ $('#pkCount').textContent=done+'/'+items.length;$('#pkBar').style.width=(items.length?done/items.length*100:0)+'%';
+ box.innerHTML=PKC.map(([c,name])=>{const all=items.filter(x=>x.c===c),its=all.filter(x=>!(hide&&x.d));if(!its.length)return '';
+  return `<div class="pk-cat"><h4><span>${name}</span><span class="src n">${all.filter(x=>x.d).length}/${all.length}</span></h4>${its.map(x=>`<div class="pk-item${x.d?' done':''}" data-id="${esc(x.i)}"><button class="pk-check" type="button" data-act="toggle" aria-pressed="${x.d}" aria-label="${x.d?'נארז':'לסמן כנארז'}: ${esc(x.t)}">${x.d?ico('check'):''}</button><span class="pk-text">${esc(x.t)}</span><button class="pk-ic" type="button" data-act="edit" aria-label="עריכה: ${esc(x.t)}">${ico('edit')}</button><button class="pk-ic" type="button" data-act="del" aria-label="מחיקה: ${esc(x.t)}">${ico('x')}</button></div>`).join('')}</div>`}).join('')||'<p class="src">הכל נארז. אין מה להציג.</p>';
+ renderPackGroup()}
+function renderPackGroup(){$('#pkGroup').innerHTML=PEOPLE.map(p=>{const it=packs[p[0]];const n=it?it.length:PKD.length,d=it?it.filter(x=>x.d).length:0;
+ return `<div class="pk-row">${avatar(p)}<b>${p[1]}</b><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div><span class="src n">${it?d+'/'+n:'עוד לא התחיל'}</span></div>`}).join('')}
+$('#pkList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.choose){openChooser();return}if(!who)return;
+ const row=b.closest('.pk-item');if(!row)return;const items=myPack(),idx=items.findIndex(x=>x.i===row.dataset.id);if(idx<0)return;const it=items[idx];
+ if(b.dataset.act==='toggle'){it.d=!it.d;savePack();renderPack();const nb=$(`.pk-item[data-id="${it.i}"] .pk-check`);if(nb)nb.focus()}
+ else if(b.dataset.act==='del'){items.splice(idx,1);lastDel={pid:who,it,idx};savePack();renderPack();pkMsg('הפריט "'+it.t+'" נמחק.',true)}
+ else if(b.dataset.act==='edit'){const sp=row.querySelector('.pk-text');const inp=document.createElement('input');inp.className='pk-edit';inp.maxLength=80;inp.value=it.t;inp.setAttribute('aria-label','עריכת הפריט');sp.replaceWith(inp);inp.focus();inp.select();
+  let fin=false;const done=save=>{if(fin)return;fin=true;const v=inp.value.trim();if(save&&v&&v!==it.t){it.t=v.slice(0,80);savePack()}renderPack()};
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();done(true)}else if(ev.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true))}});
+$('#pkMsg').addEventListener('click',e=>{if(e.target.id!=='pkUndo'||!lastDel)return;const {pid,it,idx}=lastDel;lastDel=null;if(pid!==who)return;const items=myPack();if(!items.some(x=>x.i===it.i))items.splice(Math.min(idx,items.length),0,it);savePack();renderPack()});
+$('#pkAdd').addEventListener('submit',e=>{e.preventDefault();if(!who){openChooser();return}const t=$('#pkNew').value.trim();if(!t)return;myPack().push({i:rid(),c:$('#pkCat').value,t:t.slice(0,80),d:false});$('#pkNew').value='';savePack();renderPack();$('#pkNew').focus()});
+$('#pkHide').addEventListener('change',renderPack);
+$('#pkUncheck').addEventListener('click',()=>{if(!who)return;const items=myPack();if(!items.some(x=>x.d))return;items.forEach(x=>x.d=false);savePack();renderPack()});
+$('#pkReset').addEventListener('click',e=>{if(!who)return;const b=e.currentTarget;if(Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='לחיצה נוספת תמחק את כל השינויים';setTimeout(()=>{b.textContent='חזרה לרשימה הבסיסית'},4000);return}
+ resetArm=0;b.textContent='חזרה לרשימה הבסיסית';packs[who]=defPack();savePack(0);renderPack()});
+$('#pkCopy').addEventListener('click',async()=>{if(!who)return;const items=packs[who]||defPack();const txt='רשימת הציוד של '+P(who)[1]+'\n'+PKC.map(([c,n])=>{const its=items.filter(x=>x.c===c);return its.length?n+':\n'+its.map(x=>(x.d?'[x] ':'[ ] ')+x.t).join('\n'):''}).filter(Boolean).join('\n\n');
+ try{await navigator.clipboard.writeText(txt);pkMsg('הרשימה הועתקה')}catch(err){pkMsg('ההעתקה נחסמה בדפדפן הזה')}});
 
 /* ---------- storage: Supabase (open, no login) + phone cache ---------- */
 const SB='https://ebuitosnvlqintitjkud.supabase.co/rest/v1',KEY='sb_publishable_p_iw_56Ta72XlC47w7baRQ_jm7gTSeP';
@@ -649,13 +732,15 @@ const CK='gudauri-code';let CODE='';try{CODE=localStorage.getItem(CK)||''}catch(
 const hdr=()=>({...H,'x-trip-code':CODE});
 async function sbGet(path){const r=await fetch(SB+path,{headers:hdr(),cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);return r.json()}
 async function checkCode(c){const r=await fetch(SB+'/rpc/check_trip_code',{method:'POST',headers:{...H,'x-trip-code':c},body:'{}',cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);return (await r.json())===true}
-async function sbUpsert(table,row){const r=await fetch(`${SB}/${table}?on_conflict=${table==='entries'?'id':'key'}`,{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}}
+async function sbUpsert(table,row){const r=await fetch(`${SB}/${table}?on_conflict=${({entries:'id',settings:'key',packing:'person'})[table]}`,{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}}
 const LS='gudauri-v2',LS_OLD='alma-gudauri-v1';
 function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');if(o.trip&&validD(o.trip.start)&&validD(o.trip.end))trip=o.trip;
  const e=o.entries&&typeof o.entries==='object'?o.entries:{};for(const p of PEOPLE){const m=e[p[0]];if(m&&typeof m==='object')for(const k in m)if(validD(k)&&!entries[p[0]][k])entries[p[0]][k]=clean(m[k])}
  if(Array.isArray(o.pending))for(const k of o.pending)pending.add(k);
+ if(o.packs&&typeof o.packs==='object')for(const p of PEOPLE)if(Array.isArray(o.packs[p[0]])&&!packs[p[0]])packs[p[0]]=cleanPack(o.packs[p[0]]);
+ if(Array.isArray(o.ppend))for(const k of o.ppend)if(P(k))ppend.add(k);
  const old=JSON.parse(localStorage.getItem(LS_OLD)||'{}');if(old.days&&typeof old.days==='object')for(const k in old.days)if(validD(k)&&!entries.alma[k]){entries.alma[k]=clean(old.days[k]);pending.add('alma_'+k)}}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({trip,entries,pending:[...pending]}));return true}catch(e){return false}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({trip,entries,pending:[...pending],packs,ppend:[...ppend]}));return true}catch(e){return false}}
 function setStatus(pid,id,t){if(pid!==who)return;const s=$('#st-'+id);if(s)s.textContent=t}
 function queueSave(pid,id,ms){const k=pid+'_'+id;pending.add(k);lsSave();clearTimeout(timers[k]);setStatus(pid,id,'…');timers[k]=setTimeout(()=>{delete timers[k];flush(pid,id)},ms)}
 async function flush(pid,id){const k=pid+'_'+id;
@@ -666,7 +751,9 @@ async function flush(pid,id){const k=pid+'_'+id;
 function setMode(cls,html){const m=$('#modeBox');m.className='mode'+(cls?' '+cls:'');m.innerHTML=`<svg><use href="#i-${cls?'info':'check'}"/></svg><span>${html}</span>`}
 function setCloud(ok){mode=ok?'cloud':'offline';setMode(ok?'':'warn',ok?'היומנים של כל הקבוצה נשמרים בענן ומסתנכרנים בין הטלפונים.':'אין כרגע חיבור לענן. מה שכותבים נשמר בטלפון ויישלח לבד כשהחיבור יחזור.');renderBoard()}
 async function pull(){
- try{const [rows,sets]=await Promise.all([sbGet('/entries?select=id,person,day,data'),sbGet('/settings?select=key,value')]);
+ try{const [rows,sets,prow]=await Promise.all([sbGet('/entries?select=id,person,day,data'),sbGet('/settings?select=key,value'),sbGet('/packing?select=person,data')]);
+  const np={};for(const r of prow)if(r&&P(r.person)&&r.data&&Array.isArray(r.data.items))np[r.person]=cleanPack(r.data.items);
+  for(const k of ppend)if(packs[k])np[k]=packs[k];packs=np;
   const ne={};PEOPLE.forEach(p=>ne[p[0]]={});
   for(const r of rows){if(r&&ne[r.person]&&validD(r.day))ne[r.person][r.day]=clean(r.data)}
   for(const k of pending){const i=k.indexOf('_');const pid=k.slice(0,i),dt=k.slice(i+1);if(entries[pid]&&entries[pid][dt]&&ne[pid])ne[pid][dt]=entries[pid][dt]}
@@ -674,6 +761,8 @@ async function pull(){
   for(const r of sets){if(r.key==='trip'&&r.value&&validD(r.value.start)&&validD(r.value.end)&&r.value.start<=r.value.end)trip={start:r.value.start,end:r.value.end};if(r.key==='forecast')forecast=r.value}
   lsSave();setCloud(true);
   for(const k of [...pending]){const i=k.indexOf('_');const pid=k.slice(0,i),dt=k.slice(i+1);if(entries[pid]&&!busy[k]&&!timers[k])flush(pid,dt)}
+  for(const k of [...ppend])if(packs[k]&&!pBusy[k]&&!pTimer[k])flushPack(k);
+  if(!$('#v-pack').contains(document.activeElement)||!document.activeElement.matches('input'))renderPack();
   if($('#days').contains(document.activeElement)){needRender=true;renderBoard()}else renderDiary();renderHero();renderForecast()}
  catch(e){setCloud(false)}}
 async function initStore(){lsLoad();renderAll();if(who)setWho(who);setMode('','מתחבר לענן…');await pull();
@@ -828,7 +917,7 @@ function addILS(root){
   const q=b.dataset.q;$('#pTitle').textContent=b.dataset.n;$('#gLink').href=GM(q);$('#oLink').href=OM(q);
   const fr=$('#gframe');if(fr)fr.src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&hl=iw&output=embed';
   if(matchMedia('(max-width:900px)').matches)$('.pmap').scrollIntoView({block:'nearest'})});}
-function renderAll(){renderHero();renderDiary();renderForecast();$('#dStart').value=trip.start;$('#dEnd').value=trip.end}
+function renderAll(){renderHero();renderDiary();renderPack();renderForecast();$('#dStart').value=trip.start;$('#dEnd').value=trip.end}
 try{const w=localStorage.getItem('gudauri-who');if(P(w))who=w}catch(e){}
 function lock(msg){document.documentElement.classList.add('locked');$('#gate').hidden=false;$('#gateMsg').textContent=msg||'';setTimeout(()=>$('#gateCode').focus(),50)}
 function relock(msg){CODE='';try{localStorage.removeItem(CK)}catch(e){}lock(msg)}
