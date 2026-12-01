@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,6 +39,9 @@ p{margin:.4em 0 0}a{color:var(--blue)}
 .whobox{display:flex;align-items:center;gap:8px;flex:none}
 .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;background:var(--mute);line-height:1}
 #whoSel{font:inherit;font-size:16px;font-weight:500;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 10px;background:var(--card);color:var(--ink);cursor:pointer}
+.gate{position:fixed;inset:0;z-index:70;background:var(--sky-a);display:grid;place-items:center;padding:16px}.gate[hidden]{display:none}
+#gateCode{font:inherit;font-size:28px;font-weight:700;letter-spacing:.35em;text-align:center;width:100%;min-height:58px;border:1px solid var(--line);border-radius:14px;margin:16px 0 12px;direction:ltr;text-transform:uppercase;background:var(--bg);color:var(--ink)}
+html.locked body>header,html.locked body>main,html.locked body>footer,html.locked #chooser{display:none!important}
 .chooser{position:fixed;inset:0;z-index:50;background:rgba(8,20,40,.55);display:grid;place-items:center;padding:16px}.chooser[hidden]{display:none}
 .ccard{background:var(--card);color:var(--ink);border-radius:22px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .people{display:grid;gap:10px;margin-top:16px}
@@ -498,6 +501,7 @@ footer ul{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:32px}foo
  <div class="grid3" style="margin-top:12px" id="scards"></div>
 </div></section>
 </main>
+<div class="gate" id="gate" hidden><form class="ccard" id="gateForm" autocomplete="off"><h2 id="gateT">קוד כניסה</h2><p class="src" style="font-size:15px">כדי להיכנס צריך את הקוד בן 8 התווים שקיבלתם בהודעה. מזינים אותו פעם אחת בכל טלפון.</p><input id="gateCode" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-labelledby="gateT"><button class="btn" type="submit" style="width:100%">כניסה</button><p class="status" id="gateMsg" role="status"></p><p class="fine">הקוד שומר על היומנים ועל הפתקים. המידע הכללי באתר אינו סודי.</p></form></div>
 <div class="chooser" id="chooser" hidden><div class="ccard" role="dialog" aria-modal="true" aria-labelledby="chT"><h2 id="chT">מי גולש/ת?</h2><p class="src" style="font-size:15px">בחרו את השם שלכם, והיומן באתר יהיה שלכם. אפשר להחליף בכל רגע מהתפריט שלמעלה.</p><div class="people" id="people"></div><p class="fine" style="margin-top:14px">המידע באתר, כולל היומנים והפתקים, פתוח לכל מי שיש לו את הקישור. לא לכתוב כאן מידע אישי או רגיש.</p></div></div>
 
 <footer class="band"><div class="wrap">
@@ -641,8 +645,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&who)$('#chooser').hidden=tru
 /* ---------- storage: Supabase (open, no login) + phone cache ---------- */
 const SB='https://ebuitosnvlqintitjkud.supabase.co/rest/v1',KEY='sb_publishable_p_iw_56Ta72XlC47w7baRQ_jm7gTSeP';
 const H={apikey:KEY,'Content-Type':'application/json'};
-async function sbGet(path){const r=await fetch(SB+path,{headers:H,cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);return r.json()}
-async function sbUpsert(table,row){const r=await fetch(`${SB}/${table}?on_conflict=${table==='entries'?'id':'key'}`,{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw new Error('http '+r.status)}
+const CK='gudauri-code';let CODE='';try{CODE=localStorage.getItem(CK)||''}catch(e){}
+const hdr=()=>({...H,'x-trip-code':CODE});
+async function sbGet(path){const r=await fetch(SB+path,{headers:hdr(),cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+async function checkCode(c){const r=await fetch(SB+'/rpc/check_trip_code',{method:'POST',headers:{...H,'x-trip-code':c},body:'{}',cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);return (await r.json())===true}
+async function sbUpsert(table,row){const r=await fetch(`${SB}/${table}?on_conflict=${table==='entries'?'id':'key'}`,{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)});if(!r.ok){const e=new Error('http '+r.status);e.status=r.status;throw e}}
 const LS='gudauri-v2',LS_OLD='alma-gudauri-v1';
 function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');if(o.trip&&validD(o.trip.start)&&validD(o.trip.end))trip=o.trip;
  const e=o.entries&&typeof o.entries==='object'?o.entries:{};for(const p of PEOPLE){const m=e[p[0]];if(m&&typeof m==='object')for(const k in m)if(validD(k)&&!entries[p[0]][k])entries[p[0]][k]=clean(m[k])}
@@ -654,7 +661,7 @@ function queueSave(pid,id,ms){const k=pid+'_'+id;pending.add(k);lsSave();clearTi
 async function flush(pid,id){const k=pid+'_'+id;
  if(busy[k]){again[k]=true;return}busy[k]=true;setStatus(pid,id,'שומר…');
  try{await sbUpsert('entries',{id:k,person:pid,day:id,data:clean(entries[pid][id])});if(!again[k])pending.delete(k);lsSave();setStatus(pid,id,'נשמר');if(mode!=='cloud')setCloud(true)}
- catch(e){lsSave();setStatus(pid,id,'נשמר בטלפון, יישלח כשיהיה חיבור');setCloud(false)}
+ catch(e){lsSave();if(e.status===401||e.status===403){busy[k]=false;relock('הקוד השתנה. צריך להזין את הקוד החדש.');return}setStatus(pid,id,'נשמר בטלפון, יישלח כשיהיה חיבור');setCloud(false)}
  busy[k]=false;if(again[k]){again[k]=false;flush(pid,id)}}
 function setMode(cls,html){const m=$('#modeBox');m.className='mode'+(cls?' '+cls:'');m.innerHTML=`<svg><use href="#i-${cls?'info':'check'}"/></svg><span>${html}</span>`}
 function setCloud(ok){mode=ok?'cloud':'offline';setMode(ok?'':'warn',ok?'היומנים של כל הקבוצה נשמרים בענן ומסתנכרנים בין הטלפונים.':'אין כרגע חיבור לענן. מה שכותבים נשמר בטלפון ויישלח לבד כשהחיבור יחזור.');renderBoard()}
@@ -823,7 +830,18 @@ function addILS(root){
   if(matchMedia('(max-width:900px)').matches)$('.pmap').scrollIntoView({block:'nearest'})});}
 function renderAll(){renderHero();renderDiary();renderForecast();$('#dStart').value=trip.start;$('#dEnd').value=trip.end}
 try{const w=localStorage.getItem('gudauri-who');if(P(w))who=w}catch(e){}
-renderAll();addILS(document.body);if(who)setWho(who);route();if(!who)openChooser();initStore();
+function lock(msg){document.documentElement.classList.add('locked');$('#gate').hidden=false;$('#gateMsg').textContent=msg||'';setTimeout(()=>$('#gateCode').focus(),50)}
+function relock(msg){CODE='';try{localStorage.removeItem(CK)}catch(e){}lock(msg)}
+let started=false;
+function startApp(){document.documentElement.classList.remove('locked');$('#gate').hidden=true;if(started)return;started=true;if(who)setWho(who);if(!who)openChooser();initStore()}
+$('#gateForm').addEventListener('submit',async e=>{e.preventDefault();const c=$('#gateCode').value.trim().toUpperCase(),m=$('#gateMsg');
+ if(!/^[A-Z0-9]{8}$/.test(c)){m.textContent='הקוד בנוי מ-8 אותיות ומספרים באנגלית.';return}
+ m.textContent='בודק…';
+ try{if(await checkCode(c)){CODE=c;try{localStorage.setItem(CK,c)}catch(err){}$('#gateCode').value='';startApp()}else m.textContent='הקוד לא נכון. בדקו אותו ונסו שוב.'}
+ catch(err){m.textContent='אין חיבור כרגע. נסו שוב בעוד רגע.'}});
+renderAll();addILS(document.body);route();
+if(!CODE)lock();
+else{document.documentElement.classList.remove('locked');checkCode(CODE).then(ok=>{if(ok)startApp();else relock('הקוד השתנה. צריך להזין את הקוד החדש.')}).catch(()=>startApp())}
 }
 </script>
 </body>
